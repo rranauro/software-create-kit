@@ -185,6 +185,26 @@ else
   bad "a command a person types, with its leading /, passes"
 fi
 
+echo "==> a vendored skill has its row in its own plugin's README"
+
+without_lines() { # file pattern -> exit status of lint with lines matching pattern removed
+  local f="$COPY/$1" keep rc
+  keep="$(mktemp)"
+  cp "$f" "$keep"
+  grep -v -- "$2" "$keep" >"$f"
+  lint
+  rc=$?
+  cp "$keep" "$f"
+  rm -f "$keep"
+  return "$rc"
+}
+
+if without_lines plugins/hygiene/README.md '^| `improve-codebase-architecture` |'; then
+  bad "a vendored skill with no row in its plugin's README fails lint"
+else
+  ok "a vendored skill with no row in its plugin's README fails lint"
+fi
+
 echo
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

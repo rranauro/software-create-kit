@@ -2,8 +2,10 @@
 
 A [Claude Code](https://claude.com/claude-code) plugin marketplace for taking
 work from "we should probably do something about X" to a merged PR and a
-cleaned-up worktree. Add it, install the plugins you want, and ask Claude what
-they do.
+cleaned-up worktree. Its skills are written to the
+[Agent Skills](https://agentskills.io) open standard, and the kit has been used
+with Claude Code on very large Ruby on Rails projects. Add it, install the
+plugins you want, and ask Claude what they do.[^1]
 
 ```
 /plugin marketplace add rranauro/software-create-kit
@@ -23,52 +25,35 @@ Install one with `/plugin install <plugin>@software-create-kit`; its
 dependencies come with it. The kit needs **GitHub** (via `gh`) and **git
 worktrees**.
 
-## Upgrading from an earlier kit
+## What this solves
 
-The kit used to be published as the `claude-kit` and `refactor-kit`
-marketplaces. If you added either, uninstall every plugin you installed from it
-— `kit`, `architect`, `reasoning`, `tickets` or any other
-(`/plugin uninstall kit@claude-kit`, `/plugin uninstall <plugin>@refactor-kit`)
-— remove the marketplace (`/plugin marketplace remove claude-kit` or
-`refactor-kit`), then add `software-create-kit` as above and reinstall what you
-use. The old copies would compete with the new ones and stop receiving updates.
-A project whose checked-in `.claude/settings.json` lists either old marketplace
-under `extraKnownMarketplaces`, or enables `<plugin>@claude-kit` or
-`<plugin>@refactor-kit` under `enabledPlugins`, changes those to
-`software-create-kit`.
+Orchestrating AI coding agents on a significant software project takes
+structured planning and review, not just capable models. Once a person plans
+with the agent and the agent then builds and reviews large features unattended,
+the bottleneck moves from writing code to judging it. software-create-kit lets
+agents do what they do best and leaves developers what only they can give: the
+architecture, and the human judgement modern software requires.
 
-The kit registers no hooks. If that `.claude/settings.json` registers a hook
-under an earlier kit's `hooks/` folder, remove the entry: the file is gone, so
-the hook fails on every Bash call until you do.
+The kit borrows and adapts ideas and skills from
+[mattpocock/skills](https://github.com/mattpocock/skills). It assumes a Rails
+stack, but it is modular: the stack-specific pieces, the `rails` plugin, can be
+replaced by a project's own skills, for TypeScript or React, say.
 
-## Following `main`
+## Staying current
 
-The kit carries no version number, so the plugin's version is the commit it was
-installed from, and every merge to `main` counts as an update. To keep a machine
-on the latest `main`:
+The kit carries no version number: the installed commit is the version, and
+every merge to `main` is an update. Install it from GitHub as above, not from
+a local clone, and Claude Code's own update controls apply:
 
-1. Install it from GitHub as above. Don't use a local clone.
-2. Turn on auto-update for the marketplace: run `/plugin`, open
-   **Marketplaces**, select `software-create-kit`, and enable auto-update. Third-party
-   marketplaces start with it off.
-3. After a merge, restart `claude` or run `/reload-plugins`.
+- **Automatically.** Run `/plugin`, open **Marketplaces**, select
+  `software-create-kit`, and enable auto-update. Third-party marketplaces start
+  with it off.
+- **By hand.** Run `/plugin marketplace update software-create-kit`, then
+  `claude plugin update <plugin>@software-create-kit` for each plugin you
+  installed.
 
-`claude plugin list` shows the installed commit where a version number would
-otherwise be.
-
-**Releases** are git tags on `main`, added by hand when a point is worth naming:
-`git tag v0.12.0 && git push origin v0.12.0`. Installs ignore tags.
-
-## Documentation
-
-| | |
-|---|---|
-| [Why I built this](docs/why.md) | The reasoning behind the design commands, the review loop, and what orchestration adds over technique |
-| [Where a piece stops](docs/stops.md) | Every point where a kit piece stops for a person, and why a person is needed there |
-| [Hooks](docs/hooks.md) | Why a commit gate is a hook and not a command |
-| [Labels](docs/labels.md) | Why every label is written after the record it stands for, and what a pass does when it cannot apply one |
-| [Companion skills](docs/companion-skills.md) | The upstream skills forked into the kit — mattpocock/skills — and how each fork tracks its upstream |
-| [Editing the kit](docs/editing-the-kit.md) | Which half of the payload a restart applies to, and the rules for descriptions and model pins |
+Either way, restart `claude` to load the update. `claude plugin list` shows the
+installed commit where a version number would otherwise be.
 
 ## License
 
@@ -78,3 +63,6 @@ The lead-session subagents in `.claude/agents/` (`research`, `builder`,
 `reviewer`) come from Brad Bonanno's *Give Fable a team* guide and are used with
 his permission: [youtube.com/@bradbonanno](https://youtube.com/@bradbonanno).
 The MIT licence above does not extend to them.
+
+[^1]: `claude-kit` is this marketplace's predecessor. If you installed it,
+    remove it before installing software-create-kit.

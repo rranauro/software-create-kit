@@ -23,6 +23,15 @@ None: the other plugins' pieces load it.
 - `## Design skills`, `## Working files`, `## Visual PR and review output`, and the project's label names and base branch, under any heading.
 - The project's test, lint and security commands, from its rules, its manifest or CI.
 
+## Working on the kit
+
+[Editing the kit](../../docs/editing-the-kit.md) says which half of the payload
+a restart applies to, and the rules for descriptions and model pins.
+[Hooks](../../docs/hooks.md) says why a commit gate is a hook and not a command.
+The kit's decisions, each with the alternative it rejected, are recorded in
+[docs/adr/](../../docs/adr/).
+
 ## Licence
 
-MIT — see [LICENSE](../../LICENSE).
+MIT — see [LICENSE](../../LICENSE), and the plan plugin's
+[Every piece names its author](../plan/README.md#every-piece-names-its-author).

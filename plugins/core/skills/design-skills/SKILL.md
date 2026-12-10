@@ -30,8 +30,8 @@ finds what a project's rules say:
 
 Each value is the name of a skill or an agent the session has — a plugin's,
 written with its namespace, or the project's own. A worked example, naming this
-marketplace's Rails skills for all three roles, is in the kit's
-`docs/companion-skills.md`.
+marketplace's Rails skills for all three roles, is in the README of the kit's
+`rails` plugin.
 
 ## The roles
 

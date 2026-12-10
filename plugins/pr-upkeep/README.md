@@ -31,4 +31,5 @@ npx skills add rranauro/software-create-kit --skill respond --skill auto-merge
 
 ## Licence
 
-MIT — see [LICENSE](../../LICENSE).
+MIT — see [LICENSE](../../LICENSE), and the plan plugin's
+[Every piece names its author](../plan/README.md#every-piece-names-its-author).

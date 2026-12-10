@@ -79,14 +79,14 @@ check_frontmatter() {
   fi
 }
 
-# docs/companion-skills.md#every-piece-names-its-author has why, and the line.
+# plugins/plan/README.md#every-piece-names-its-author has why, and the line.
 KIT_LICENSE='MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit'
 
 check_kit_license() {
   local license
   license="$(frontmatter_value "$1" license)"
   [ "$license" = "$KIT_LICENSE" ] ||
-    fail "$1 does not carry the kit's license: line — see docs/companion-skills.md#every-piece-names-its-author"
+    fail "$1 does not carry the kit's license: line — see plugins/plan/README.md#every-piece-names-its-author"
 }
 
 # A vendored line is derived, not just checked for citations: MIT, then each
@@ -98,7 +98,7 @@ check_vendored_license() {
   local skill="$1" md="$1/SKILL.md" license n holder ancestors="" credits notices=0
   license="$(frontmatter_value "$md" license)"
   [ -n "$license" ] || {
-    fail "$md is vendored but names no license: in its frontmatter — see docs/companion-skills.md#vendoring"
+    fail "$md is vendored but names no license: in its frontmatter — see plugins/plan/README.md#vendoring"
     return
   }
   for n in "$skill"/LICENSE "$skill"/LICENSE-*; do
@@ -566,9 +566,12 @@ for skill in plugins/*/skills/*/; do
   # saying it came from elsewhere, so both halves are checkable from there.
   if [ -f "$skill/UPSTREAM" ] || awk 'NR>1 && /^---$/{exit} /^[[:space:]]+credits:/{f=1; exit} END{exit !f}' "$md"; then
     [ -f "$skill/LICENSE" ] ||
-      fail "$skill credits an upstream but carries no LICENSE — see docs/companion-skills.md#vendoring"
-    grep -q "^| \`$dir_name\` |" docs/companion-skills.md ||
-      fail "$skill credits an upstream but has no row in docs/companion-skills.md#what-is-vendored"
+      fail "$skill credits an upstream but carries no LICENSE — see plugins/plan/README.md#vendoring"
+    # The row lives in the README of the plugin that ships the skill, beside
+    # what that plugin says about it.
+    vendored_readme="${skill%/skills/*}/README.md"
+    grep -q "^| \`$dir_name\` |" "$vendored_readme" ||
+      fail "$skill credits an upstream but has no row in $vendored_readme — see plugins/plan/README.md#vendoring"
     check_vendored_license "$skill"
   else
     check_kit_license "$md"
