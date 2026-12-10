@@ -242,18 +242,22 @@ else
   ok "a version in a marketplace entry fails lint"
 fi
 
-echo "==> setup's labels and sections match the READMEs'"
+echo "==> setup owns the label list, and its sections match the READMEs'"
 
-if with_line README.md 'gh label create foo --description "A label only the README lists"'; then
-  bad "a label line only README.md carries fails lint"
+# A copy of a label setup already lists is the drift that matters: it agrees
+# today, so nothing else would notice the day it stops.
+README_MD="$COPY/README.md"
+keep="$(mktemp)"
+cp "$README_MD" "$keep"
+printf '\n%s\n' "$(grep -m1 '^gh label create ' "$COPY/plugins/core/skills/setup/SKILL.md")" >>"$README_MD"
+out="$(cd "$COPY" && ./scripts/lint.sh 2>&1)"
+rc=$?
+cp "$keep" "$README_MD"
+rm -f "$keep"
+if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -q 'the label list lives only in /core:setup'; then
+  ok "a label line in README.md fails lint with a message"
 else
-  ok "a label line only README.md carries fails lint"
-fi
-
-if with_line plugins/core/skills/setup/SKILL.md 'gh label create foo'; then
-  bad "a label line only setup carries fails lint"
-else
-  ok "a label line only setup carries fails lint"
+  bad "a label line in README.md fails lint with a message"
 fi
 
 with_line_after() { # file line-to-match line -> exit status of lint with line inserted after it

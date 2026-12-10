@@ -32,6 +32,15 @@ npx skills add rranauro/software-create-kit --skill architect --skill grilling -
 - `## Tickets` — the tracker to file on; with none named, tickets come back as text and nothing is filed.
 - Where the glossary and ADRs live — a `glossary:` or `adr:` line, or a sentence saying so; else `GLOSSARY.md` and `docs/adr/`.
 
+It reads `AGENTS.md` as well as `CLAUDE.md`. A project with `plan` installed
+without `core` has no setup command to propose these, so it names its tracker
+by hand, in either file:
+
+```markdown
+## Tickets
+tickets: GitHub issues on <owner>/<repo>
+```
+
 ## Why it works this way
 
 **Better designs, not faster typing.** `/plan:architect` and the build plugin's

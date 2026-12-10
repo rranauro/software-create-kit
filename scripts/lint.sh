@@ -13,8 +13,9 @@ set -euo pipefail
 # copies of one kit script in two plugins that have drifted apart,
 # a `<plugin>:` name that resolves to no piece that plugin or a dependency it
 # declares ships, a prompt that names another skill rather than asking for it
-# by its need, a portable skill that would only load in Claude Code, and a
-# setup command whose labels or sections have drifted from the READMEs'.
+# by its need, a portable skill that would only load in Claude Code, a second
+# copy of the kit's label list outside the setup command, and a setup command
+# whose sections have drifted from the READMEs'.
 #
 # Shape only, and it stays under a second so it is worth running before every
 # push. Behaviour is asserted in tests/, which CI runs as its own step.
@@ -780,27 +781,23 @@ fi
 
 SETUP=plugins/core/skills/setup/SKILL.md
 
-echo "==> setup's labels match the README's"
-# The setup command prints the labels a repo lacks, and the README's by-hand
-# block is its fallback. Two copies of one list drift, and each still reads as
-# complete, so an owner who followed one would miss a label the other creates.
+echo "==> the setup command owns the only label list"
+# /core:setup prints the labels a repo lacks, so its list is the one an owner
+# follows. A copy in the README would drift from it and still read as complete,
+# leaving an owner who followed it short of a label the kit applies.
 this_failed=0
 if [ -f "$SETUP" ]; then
   # grep finding nothing must reach the fail below, not end lint under pipefail.
-  readme_labels="$( { grep '^gh label create ' README.md || true; } | sort -u)"
-  setup_labels="$( { grep '^gh label create ' "$SETUP" || true; } | sort -u)"
-  [ -n "$readme_labels" ] || fail "README.md carries no gh label create line"
+  readme_labels="$( { grep -E '^[[:space:]]*gh label create ' README.md || true; } | sort -u)"
+  setup_labels="$( { grep -E '^[[:space:]]*gh label create ' "$SETUP" || true; } | sort -u)"
   [ -n "$setup_labels" ] || fail "$SETUP carries no gh label create line"
   while IFS= read -r l; do
-    [ -z "$l" ] || fail "README.md has '$l', which $SETUP lacks"
-  done < <(comm -23 <(printf '%s\n' "$readme_labels") <(printf '%s\n' "$setup_labels"))
-  while IFS= read -r l; do
-    [ -z "$l" ] || fail "$SETUP has '$l', which README.md lacks"
-  done < <(comm -13 <(printf '%s\n' "$readme_labels") <(printf '%s\n' "$setup_labels"))
+    [ -z "$l" ] || fail "README.md has '$l'; the label list lives only in /core:setup ($SETUP)"
+  done <<< "$readme_labels"
 else
   fail "$SETUP does not exist"
 fi
-[ "$this_failed" -eq 1 ] || echo "  ok   README.md and $SETUP list the same gh label create lines"
+[ "$this_failed" -eq 1 ] || echo "  ok   only $SETUP lists gh label create lines"
 
 echo "==> setup covers every section a plugin reads"
 # A plugin that starts reading a new section lists it in its README; setup has
