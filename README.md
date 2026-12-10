@@ -42,61 +42,30 @@ and roles.
 
 ## Getting started
 
+The kit needs **GitHub** (via `gh`) and **git worktrees**. Install it from
+GitHub, not from a local clone, on one of two lines:
+
+- **A release (recommended).** Pick a tag from
+  [Releases](https://github.com/rranauro/software-create-kit/releases), the
+  newest unless you have a reason to pick another. The install stays on it
+  until you move it.
+- **Latest.** Leave off `#<release>`, and the install follows `main` and
+  receives every merge, a rewritten skill included.
+
 ```
 /plugin marketplace add rranauro/software-create-kit#<release>
 /plugin install <plugin>@software-create-kit
 ```
 
-Install from GitHub, not from a local clone, on one of two lines:
-
-- **A release (recommended).** Put a tag from
-  [Releases](https://github.com/rranauro/software-create-kit/releases) in place
-  of `<release>`: the newest one, unless you have a reason to pick another. The
-  install stays on that release until you move it to a newer one.
-- **Latest.** Add the marketplace without a ref, and the install follows `main`
-  and receives every merge, a rewritten skill included:
-
-  ```
-  /plugin marketplace add rranauro/software-create-kit
-  ```
-
-Each plugin's dependencies come with it. The kit needs **GitHub** (via `gh`) and **git
-worktrees**.
+Each plugin's dependencies come with it. After installing, updating or moving
+a plugin, run `/reload-plugins` to load it into a running session; a new
+session loads it anyway.
 
 ## Set up a project
 
-Every setting has a default, so a project can start with none. This is the
-minimum worth doing first; each plugin's README lists the rest under
-**What it reads in `CLAUDE.md`**.
-
-### Plugins that need no setup
-
-`core`, `review` and `pr-upkeep` run on their defaults. `plan` does too, but
-with no tracker named it hands tickets back as text instead of filing them;
-[its README](plugins/plan/README.md#what-it-reads-in-claudemd) says how to name
-one.
-`build` and `hygiene` file tickets and apply labels, so they want what
-`/core:setup` prints.
-
-### Run `/core:setup`
-
-Run `/core:setup` in the project. `core` comes with `build`, `review` and
-`hygiene`, or install it alone. It reads what the project already states — its
-tracker, its test, lint and security commands, its glossary and ADRs, the
-design skills the session has — and prints a block to paste into `CLAUDE.md` or
-`AGENTS.md`, and the `gh label create` commands for the kit labels the repo
-lacks. It writes nothing and creates nothing. Then set up worktrees, [below](#worktrees).
-
-### Worktrees
-
-Run `/build:setup-worktrees` in the project. It reads how the project makes a
-worktree and runs its app, and prints a `## Worktrees` section to paste into
-`CLAUDE.md` or `AGENTS.md`; it writes nothing. [Worktrees](docs/worktrees.md)
-walks through it.
-
-### Everything else
-
-Each plugin's README lists every section it reads:
+Every setting has a default, so a project can start with none. The steps below
+are the minimum worth doing first. Each plugin's README lists every section it
+reads:
 [plan](plugins/plan/README.md#what-it-reads-in-claudemd) ·
 [build](plugins/build/README.md#what-it-reads-in-claudemd) ·
 [review](plugins/review/README.md#what-it-reads-in-claudemd) ·
@@ -105,22 +74,31 @@ Each plugin's README lists every section it reads:
 [hygiene](plugins/hygiene/README.md#what-it-reads-in-claudemd) ·
 [rails](plugins/rails/README.md#what-it-reads-in-claudemd).
 
+`core`, `review` and `pr-upkeep` run on their defaults. `plan` does too, but
+with no tracker named it hands tickets back as text; its README says how to
+name one. `build` and `hygiene` file tickets and apply labels, so they want step 1;
+`build` also wants step 2.
+
+1. **Run `/core:setup`** (install `core` alone if no other plugin brought it).
+   It reads what the project already states — its tracker, its test, lint and
+   security commands, its glossary and ADRs, the design skills the session has
+   — and prints a block to paste into `CLAUDE.md` or `AGENTS.md`, and the
+   `gh label create` commands for the kit labels the repo lacks.
+2. **Run `/build:setup-worktrees`.** It reads how the project makes a worktree
+   and runs its app, and prints a `## Worktrees` section to paste the same way.
+   [Worktrees](docs/worktrees.md) walks through it.
+
+Neither writes or creates anything.
+
 ## Updating
 
-However a plugin changed — installed, updated or moved — run `/reload-plugins`
-to load it into a running session; a new session loads it anyway.
-
-### On a release
-
-Updating a release install, by hand or automatically, finds nothing newer, so
-auto-update is safe to leave on. Each release's notes on
-[Releases](https://github.com/rranauro/software-create-kit/releases) say what
-changed since the one before.
-
-To move to a newer release, read its notes, then remove the marketplace, add it
-again at the new tag, and install your plugins again, each at the scope you had
-it in. Removing a marketplace uninstalls every plugin installed from it, so note
-which ones you had first:
+**On a release**, updating finds nothing newer, so auto-update is safe to leave
+on. To move to a newer release, read its notes on
+[Releases](https://github.com/rranauro/software-create-kit/releases), which say
+what changed since the one before, then
+remove the marketplace and add it again at the new tag. Removing a marketplace
+uninstalls every plugin installed from it, so note which ones you had, and
+install them again at the scope each was in:
 
 ```
 /plugin marketplace remove software-create-kit
@@ -128,22 +106,15 @@ which ones you had first:
 /plugin install <plugin>@software-create-kit
 ```
 
-The same steps, without a ref, move a release install to the latest line.
+**On latest**, turn on auto-update: run `/plugin`, open **Marketplaces**,
+select `software-create-kit`, and enable it. Third-party marketplaces start
+with it off. To update by hand, choose **Update marketplace** there instead,
+which updates every plugin you installed from it, or run
+`claude plugin update <plugin>@software-create-kit` for one plugin.
 
-### On latest
-
-Claude Code's own update controls apply:
-
-- **Automatically.** Run `/plugin`, open **Marketplaces**, select
-  `software-create-kit`, and enable auto-update. Third-party marketplaces start
-  with it off.
-- **By hand.** In `/plugin`, open **Marketplaces**, select
-  `software-create-kit`, and choose **Update marketplace**: it refreshes the
-  listing and updates every plugin you installed from it. From the shell,
-  `claude plugin update <plugin>@software-create-kit` updates one plugin.
-
-To move a latest install to a release, remove the marketplace and add it again
-with `#<release>`, as [above](#on-a-release).
+**Switching lines** is the same remove, add and reinstall: add the
+marketplace with `#<release>` to move to a release, or without it to follow
+latest.
 
 ## License
 
