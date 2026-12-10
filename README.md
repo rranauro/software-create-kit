@@ -30,6 +30,85 @@ Install one with `/plugin install <plugin>@software-create-kit`; its
 dependencies come with it. The kit needs **GitHub** (via `gh`) and **git
 worktrees**.
 
+## Set up a project
+
+Every setting has a default, so a project can start with none. This is the
+minimum worth doing first; each plugin's README lists the rest under
+**What it reads in `CLAUDE.md`**.
+
+### Plugins that need no setup
+
+`core`, `review` and `pr-upkeep` run on their defaults. `plan` does too, but
+with no tracker named it hands tickets back as text instead of filing them.
+`build` and `hygiene` file tickets and apply labels, so they want the two steps
+below.
+
+### Create the labels
+
+The kit applies labels but never creates one
+([Labels](docs/labels.md) says why). Create them once, in the project's repo:
+
+```sh
+gh label create kit-hold --description "A person merges this PR, not auto-merge"
+gh label create kit-blocked --description "Waiting on something outside the work"
+gh label create user-experience --description "Accepted by someone looking at the result"
+gh label create ready-for-human --description "For a person to take, not an agent"
+gh label create technical-debt --description "Accepted as behaviour preserved"
+gh label create improve-codebase --description "Filed by the architecture scan"
+gh label create epic --description "The parent the slices were cut from"
+```
+
+`bug` and `enhancement` come with every GitHub repo. A project that already has
+its own names for these roles says so in `CLAUDE.md` — "we use `Type: Bug`, not
+`bug`", or "we don't use `epic`" — and the kit reads and writes those instead.
+
+### Start a `CLAUDE.md`
+
+Add to the project's `CLAUDE.md` and edit to fit:
+
+```markdown
+## Tickets
+tickets: GitHub issues on <owner>/<repo>
+
+## Design skills
+- placement: `rails:behavior-placement`
+- codebase design: `rails:rails-codebase-design`
+- load-bearing tests: `rails:rails-load-bearing-specs`
+
+## Glossary and ADRs
+glossary: GLOSSARY.md
+adr: docs/adr
+
+## Working files
+- tmp: `tmp/`
+```
+
+- **Tickets** — where `plan` and `build` file; see [plan](plugins/plan/README.md#what-it-reads-in-claudemd).
+- **Design skills** — the Rails skills shown; a project on another stack names
+  its own, or drops the section. See
+  [rails](plugins/rails/README.md#design-skills-a-project-configures).
+- **Glossary and ADRs** — where domain modeling reads and writes them; see
+  [plan](plugins/plan/README.md#what-it-reads-in-claudemd).
+- **Working files** — where the kit keeps scratch files and review output; see
+  [core](plugins/core/README.md#what-it-reads-in-claudemd).
+
+### Worktrees
+
+Run `/build:setup-worktrees` in the project. It reads how the project makes a
+worktree and runs its app, and prints a `## Worktrees` section to paste; it
+writes nothing. [Worktrees](docs/worktrees.md) walks through it.
+
+### Everything else
+
+Each plugin's README lists every section it reads:
+[plan](plugins/plan/README.md#what-it-reads-in-claudemd) ·
+[build](plugins/build/README.md#what-it-reads-in-claudemd) ·
+[review](plugins/review/README.md#what-it-reads-in-claudemd) ·
+[core](plugins/core/README.md#what-it-reads-in-claudemd) ·
+[pr-upkeep](plugins/pr-upkeep/README.md#what-it-reads-in-claudemd) ·
+[hygiene](plugins/hygiene/README.md#what-it-reads-in-claudemd) ·
+[rails](plugins/rails/README.md#what-it-reads-in-claudemd).
+
 ## What this solves
 
 Orchestrating AI coding agents on a significant software project takes
@@ -40,9 +119,32 @@ agents do what they do best and leaves developers what only they can give: the
 architecture, and the human judgement modern software requires.
 
 The kit borrows and adapts ideas and skills from
-[mattpocock/skills](https://github.com/mattpocock/skills). It assumes a Rails
-stack, but it is modular: the stack-specific pieces, the `rails` plugin, can be
-replaced by a project's own skills, for TypeScript or React, say.
+[mattpocock/skills](https://github.com/mattpocock/skills): grilling a direction
+before committing to it, domain modeling (a glossary and ADRs), cutting a plan
+into tickets, the architecture scan, and the PR review. The plan, hygiene and
+review READMEs record each fork and what it changes
+([Vendoring](plugins/plan/README.md#vendoring)).
+
+The kit was built on Ruby on Rails projects, and it is modular: the pieces that
+assume Rails or RSpec are few, and a project chooses or replaces them.
+
+- **The [`rails`](plugins/rails/) plugin's design skills** — where behaviour
+  belongs, codebase design, and which RSpec examples are load-bearing. Nothing
+  calls them by name: the project's `## Design skills` section
+  ([Design skills a project configures](plugins/rails/README.md#design-skills-a-project-configures))
+  names a skill or agent for each of the three roles, and a role it leaves out
+  is the reader's own judgement.
+- **[`hygiene`](plugins/hygiene/)'s spec pruning** reads an RSpec suite
+  (`*_spec.rb`, grouped by the project's `## Spec groups`). Its architecture
+  scan takes its vocabulary from the `codebase design` role.
+- **The [`build`](plugins/build/) plugin's shape reviewer** reads the diff's
+  Ruby and Stimulus controller files, and judges them through the `placement`
+  and `codebase design` roles.
+
+A TypeScript or React project leaves `rails` uninstalled, names its own skills
+for the roles it has them for in `## Design skills`, and skips spec pruning.
+Test, lint and security commands come from the project's own rules, manifest or
+CI, whatever the stack.
 
 ## Staying current
 
@@ -67,9 +169,10 @@ On the latest line, Claude Code's own update controls apply:
 - **Automatically.** Run `/plugin`, open **Marketplaces**, select
   `software-create-kit`, and enable auto-update. Third-party marketplaces start
   with it off.
-- **By hand.** Run `/plugin marketplace update software-create-kit`, then
-  `claude plugin update <plugin>@software-create-kit` for each plugin you
-  installed.
+- **By hand.** In `/plugin`, open **Marketplaces**, select
+  `software-create-kit`, and choose **Update marketplace**: it refreshes the
+  listing and updates every plugin you installed from it. From the shell,
+  `claude plugin update <plugin>@software-create-kit` updates one plugin.
 
 **Moving to a newer release.** Read its notes, then remove the marketplace, add
 it again at the new tag, and install your plugins again, each at the scope you
@@ -83,8 +186,10 @@ note which ones you had first:
 ```
 
 The same steps, without a ref, move a release install to the latest line, or,
-with one, a latest install to a release. Either way, restart `claude` to load
-the change.
+with one, a latest install to a release.
+
+However a plugin changed — installed, updated or moved — run `/reload-plugins`
+to load it into a running session; a new session loads it anyway.
 
 ## License
 
