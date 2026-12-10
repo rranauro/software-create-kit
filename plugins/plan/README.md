@@ -187,7 +187,7 @@ winning. The portable plugins are the exception: `plan` installs without
 `build`, so its skills reach each companion by what it does rather than by name
 ([ADR 0015](../../docs/adr/0015-a-portable-skill-reaches-its-companions-by-what-they-do.md)),
 and find whichever copy the session has. The `rails` skills install without
-`build` too, and name only each other, which ADR 0015 allows; `pr-upkeep`'s
+`build` too, and name only each other, which ADR 0015 allows; `land`'s
 skills install without it and name nothing outside themselves.
 
 ## Licence

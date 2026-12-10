@@ -51,13 +51,13 @@ needed.
   piece. A pass may not mint repo-wide vocabulary or route around a refusal; it
   reports what did not land ([labels](labels.md)).
 
-`pr-upkeep`'s skills are not kit pieces, but stop on the same ground. Where the
+`land`'s skills are not kit pieces, but stop on the same ground. Where the
 two sides of a merge conflict disagree about behavior,
-`/pr-upkeep:resolve-conflict` aborts the merge, pushes nothing and says why on
+`/land:resolve-conflict` aborts the merge, pushes nothing and says why on
 the PR: choosing between two changes' intents is a decision no plan settles. So
 is a resolution whose check fails, a branch that has diverged from its remote,
 a worktree that is locked or dirty (someone's work in progress), a head someone
 pushed to since the resolution, and a PR whose head lives in a fork, which only
-the fork's owner can push to. `pr-upkeep:auto-merge` leaves a PR that carries
+the fork's owner can push to. `land:auto-merge` leaves a PR that carries
 `kit-hold` unarmed for a person to merge, unless a required `## Hold check`
 keeps it from merging while the label is on; only a person removes the label.

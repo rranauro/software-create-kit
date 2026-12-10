@@ -36,7 +36,7 @@ and roles.
 | [build](plugins/build/) | Take one GitHub ticket, by its number, to an open PR in its own worktree; walk the branch in the running app; reclaim the worktree | `build@software-create-kit` | plan, core, review |
 | [review](plugins/review/) | Two independent votes on whether a person must look at a pull request before it is approved | `review@software-create-kit` | core |
 | [core](plugins/core/) | Read what a project says about how the kit runs there: its rules, gates, working files, design skills and ticket records | `core@software-create-kit` | — |
-| [pr-upkeep](plugins/pr-upkeep/) | Keep your own PR moving: answer its review comments, resolve a merge conflict, arm auto-merge | `pr-upkeep@software-create-kit` | — |
+| [land](plugins/land/) | Land your own PR: answer its review comments, merge its base in on a conflict (`/land:resolve-conflict <pr>`), arm auto-merge | `land@software-create-kit` | — |
 | [hygiene](plugins/hygiene/) | Periodic upkeep: rank an area's misshapen objects, prune the spec suite, and file what it finds as tickets | `hygiene@software-create-kit` | core, plan |
 | [rails](plugins/rails/) | The Rails design axes: where behavior belongs, object shape, and whether an RSpec example is load-bearing or excludable | `rails@software-create-kit` | — |
 
@@ -70,11 +70,11 @@ reads:
 [build](plugins/build/README.md#what-it-reads-in-claudemd) ·
 [review](plugins/review/README.md#what-it-reads-in-claudemd) ·
 [core](plugins/core/README.md#what-it-reads-in-claudemd) ·
-[pr-upkeep](plugins/pr-upkeep/README.md#what-it-reads-in-claudemd) ·
+[land](plugins/land/README.md#what-it-reads-in-claudemd) ·
 [hygiene](plugins/hygiene/README.md#what-it-reads-in-claudemd) ·
 [rails](plugins/rails/README.md#what-it-reads-in-claudemd).
 
-`core`, `review` and `pr-upkeep` run on their defaults. `plan` does too, but
+`core`, `review` and `land` run on their defaults. `plan` does too, but
 with no tracker named it hands tickets back as text; its README says how to
 name one. `build` and `hygiene` file tickets and apply labels, so they want step 1;
 `build` also wants step 2.

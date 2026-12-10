@@ -2,7 +2,7 @@
 
 Superseded by [ADR 0026](0026-resolving-a-conflict-and-arming-auto-merge-leave-the-kit.md):
 the kit no longer brings a base in at all. A person resolves a PR's conflict
-with `/pr-upkeep:resolve-conflict`, which still merges and never rebases or
+with `/land:resolve-conflict`, which still merges and never rebases or
 forces, waits for no round, and depends on nothing in the kit.
 
 Partly superseded by [ADR 0025](0025-answering-review-comments-leaves-the-kit.md):

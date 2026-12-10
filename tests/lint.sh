@@ -129,19 +129,19 @@ fi
 echo "==> a portable skill carries only Agent Skills keys, bar the one exemption"
 
 if lint; then
-  ok "the exempt pr-upkeep/resolve-conflict, with model: and disable-model-invocation:, passes"
+  ok "the exempt land/resolve-conflict, with model: and disable-model-invocation:, passes"
 else
-  bad "the exempt pr-upkeep/resolve-conflict, with model: and disable-model-invocation:, passes"
+  bad "the exempt land/resolve-conflict, with model: and disable-model-invocation:, passes"
 fi
 
 # Person-only, so the model check passes it and only the key check can fail it.
-if with_frontmatter plugins/pr-upkeep/skills/auto-merge/SKILL.md "disable-model-invocation: true"; then
+if with_frontmatter plugins/land/skills/auto-merge/SKILL.md "disable-model-invocation: true"; then
   bad "a non-exempt portable skill carrying a Claude Code key fails lint"
 else
   ok "a non-exempt portable skill carrying a Claude Code key fails lint"
 fi
 
-if with_line plugins/pr-upkeep/skills/resolve-conflict/SKILL.md 'The PR is $ARGUMENTS.'; then
+if with_line plugins/land/skills/resolve-conflict/SKILL.md 'The PR is $ARGUMENTS.'; then
   bad "the exempt skill still fails lint on a Claude Code placeholder"
 else
   ok "the exempt skill still fails lint on a Claude Code placeholder"
@@ -273,7 +273,7 @@ with_line_after() { # file line-to-match line -> exit status of lint with line i
 }
 
 # Appending would land under the README's last heading, outside the list.
-if with_line_after plugins/pr-upkeep/README.md '`## Auto-merge`, `## Hold check`, `## Ship gate`.' 'And `## Foo`.'; then
+if with_line_after plugins/land/README.md '`## Auto-merge`, `## Hold check`, `## Ship gate`.' 'And `## Foo`.'; then
   bad "a section a plugin README reads that setup never mentions fails lint"
 else
   ok "a section a plugin README reads that setup never mentions fails lint"

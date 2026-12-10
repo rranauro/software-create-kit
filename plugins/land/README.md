@@ -1,13 +1,13 @@
-# pr-upkeep
+# land
 
-Keep your own pull request moving: answer its review comments and push the
-fixes, merge its base in when it conflicts, and arm auto-merge where the
-project and repository allow. It names nothing outside itself.
+Land your own pull request: answer its review comments and push the fixes,
+merge its base in when it conflicts, and arm auto-merge where the project and
+repository allow. It names nothing outside itself.
 
 ## Install
 
 ```
-/plugin install pr-upkeep@software-create-kit
+/plugin install land@software-create-kit
 ```
 
 Nothing installs it for you, and it needs GitHub (via `gh`). For an agent other
@@ -22,7 +22,7 @@ npx skills add rranauro/software-create-kit --skill respond --skill auto-merge
 ## Commands you type
 
 - Ask Claude to address the review comments on your PR.
-- `/pr-upkeep:resolve-conflict <pr>` — merge the base into a conflicted PR, resolving only mechanical conflicts; runs on Sonnet.
+- `/land:resolve-conflict <pr>` — merge the base into a conflicted PR, resolving only mechanical conflicts; runs on Sonnet.
 - Ask Claude to turn on auto-merge for your PR.
 
 ## What it reads in `CLAUDE.md`
