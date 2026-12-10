@@ -17,9 +17,9 @@ marketplace entry, users "track your commits instead" (Claude Code docs, *Host
 and maintain a marketplace*, "Release a new version"). That covers a
 relative-path entry in a git-hosted marketplace, which is how this one is laid
 out, so every merge to `main` is an update and nobody edits anything for it to
-be one. `scripts/lint.sh` fails if a `version` comes back, because that
-is the one way that 56-commit freeze returns. When a release needs a readable
-name, it gets a git tag.
+be one. (On an install that tracks `main`; one pinned to a release tag moves
+only when its user moves it: ADR 0030.) `scripts/lint.sh` fails if a `version`
+comes back, because that is the one way that 56-commit freeze returns.
 
 ## Considered Options
 
@@ -42,8 +42,9 @@ silently.
 
 ## Consequences
 
-`claude plugin list` shows a 12-character SHA where a number used to be. A tag
-is how a human names a release, and tagging is by hand.
+`claude plugin list` shows a 12-character SHA where a number used to be. An
+install added without a ref tracks every merge; a release is a tag a user pins
+the marketplace to, and moves on from by choice (ADR 0030).
 
 The docs do not say whether the SHA is the repository's HEAD or the last commit
 that touched `plugins/kit/`. If it is HEAD, a docs-only merge makes installed

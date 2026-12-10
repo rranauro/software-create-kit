@@ -205,6 +205,43 @@ else
   ok "a vendored skill with no row in its plugin's README fails lint"
 fi
 
+echo "==> no plugin declares a version"
+
+# A release is a tag users pin to (ADR 0030); a version would freeze every
+# install on the main line until someone raised it (ADR 0006).
+with_version() { # json-file python-statement-on-data -> exit status of lint with it applied
+  local f="$COPY/$1" keep rc
+  keep="$(mktemp)"
+  cp "$f" "$keep"
+  python3 -c 'import json, sys
+p = sys.argv[1]; data = json.load(open(p)); exec(sys.argv[2])
+json.dump(data, open(p, "w"), indent=2)' "$f" "$2"
+  lint
+  rc=$?
+  cp "$keep" "$f"
+  rm -f "$keep"
+  return "$rc"
+}
+
+if with_version plugins/core/.claude-plugin/plugin.json 'pass' \
+  && with_version .claude-plugin/marketplace.json 'pass'; then
+  ok "rewriting a manifest unchanged passes"
+else
+  bad "rewriting a manifest unchanged passes"
+fi
+
+if with_version plugins/core/.claude-plugin/plugin.json 'data["version"] = "1.0.0"'; then
+  bad "a version in a plugin.json fails lint"
+else
+  ok "a version in a plugin.json fails lint"
+fi
+
+if with_version .claude-plugin/marketplace.json 'next(p for p in data["plugins"] if p["name"] == "core")["version"] = "1.0.0"'; then
+  bad "a version in a marketplace entry fails lint"
+else
+  ok "a version in a marketplace entry fails lint"
+fi
+
 echo
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
