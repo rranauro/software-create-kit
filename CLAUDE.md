@@ -3,7 +3,7 @@
 This repository is a Claude Code plugin. Its payload is prompt files —
 commands, skills, agents, hooks — and the shell scripts they call.
 `GLOSSARY.md` holds the vocabulary, each `plugins/<name>/README.md` its plugin's
-surface, `docs/why.md` the reasoning. Read them rather than restating them here.
+surface and the reasoning behind it. Read them rather than restating them here.
 
 ## Rules
 
@@ -28,7 +28,7 @@ surface, `docs/why.md` the reasoning. Read them rather than restating them here.
   to type, written with its leading `/`. A `description` is therefore an
   interface: it must match its callers' words, and no two may match one
   request. Lint fails a skill's `<plugin>:<name>` in another prompt.
-- **Copied-in skills follow [the vendoring convention](docs/companion-skills.md#vendoring).**
+- **Copied-in skills follow [the vendoring convention](plugins/plan/README.md#vendoring).**
   A skill with an `UPSTREAM` sidecar is a fork; `scripts/check-upstream.sh`
   reports upstream drift, and a hand edit diverges it silently.
 - **Branch and PR, never `main`.** Branch off a freshly fetched `origin/main`;
