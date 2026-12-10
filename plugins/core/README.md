@@ -16,7 +16,9 @@ It comes with `build`, `review` and `hygiene`. It needs nothing else.
 
 ## Commands you type
 
-None: the other plugins' pieces load it.
+- `/core:setup` — print a proposed kit configuration for the project, filled from what the repo already states, and the commands to create the kit labels it lacks; writes nothing.
+
+Everything else in it is loaded by the other plugins' pieces.
 
 ## What it reads in `CLAUDE.md`
 
