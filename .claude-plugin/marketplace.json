@@ -25,13 +25,13 @@
       "source": "./plugins/rails"
     },
     {
-      "name": "pr-upkeep",
-      "description": "Keeping your own pull request moving, on its own: answer every unresolved review comment and reply naming the commit that settled it; merge the base into a conflicted PR, resolving only mechanical conflicts, and push without force; arm auto-merge where the project and repository allow. Installs without build.",
+      "name": "land",
+      "description": "Landing your own pull request, on its own: answer every unresolved review comment and reply naming the commit that settled it; merge the base into a conflicted PR, resolving only mechanical conflicts, and push without force; arm auto-merge where the project and repository allow. Installs without build.",
       "author": {
         "name": "Ron Ranauro"
       },
       "category": "workflow",
-      "source": "./plugins/pr-upkeep"
+      "source": "./plugins/land"
     },
     {
       "name": "core",

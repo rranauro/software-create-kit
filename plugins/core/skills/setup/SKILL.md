@@ -40,7 +40,7 @@ Work from the main checkout (the first `worktree` line of
 ### Which plugins are installed
 
 A plugin of this marketplace is installed when the session lists any skill or
-agent under its name: `plan`, `build`, `review`, `core`, `pr-upkeep`,
+agent under its name: `plan`, `build`, `review`, `core`, `land`,
 `hygiene` or `rails`. Note each one found. Only an installed plugin's sections
 are proposed or reported below; a section no installed plugin reads is noise.
 
@@ -144,7 +144,7 @@ proposed — present, no basis found, or a default that already fits:
 - **build:** `## Worktrees`, `## Stopped tickets`.
 - **review:** `## Review sources`, `## Review triggers`,
   `## Visual PR and review output`.
-- **pr-upkeep:** `## Auto-merge`, `## Hold check`, `## Ship gate`.
+- **land:** `## Auto-merge`, `## Hold check`, `## Ship gate`.
 - **hygiene:** `## Spec groups`.
 
 And each section from the proposed block that was left out, with the reason

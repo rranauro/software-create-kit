@@ -1,7 +1,7 @@
 # Answering a PR's review comments leaves the kit
 
 Partly superseded by [ADR 0026](0026-resolving-a-conflict-and-arming-auto-merge-leave-the-kit.md):
-the plugin is now named `pr-upkeep`, and holds `/pr-upkeep:resolve-conflict`
+the plugin is now named `land`, and holds `/land:resolve-conflict`
 and the auto-merge skill beside `respond`; the kit ships neither. The decision
 stands.
 

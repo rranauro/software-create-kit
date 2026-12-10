@@ -1,7 +1,7 @@
 ---
 name: resolve-conflict
 model: sonnet
-description: Bring a pull request's base into its branch by a merge commit, resolve only the mechanical conflicts, check the conflicted files with the tests that cover them, and push without force. Use only when a person runs `/pr-upkeep:resolve-conflict <pr>` on a PR stalled on a merge conflict.
+description: Bring a pull request's base into its branch by a merge commit, resolve only the mechanical conflicts, check the conflicted files with the tests that cover them, and push without force. Use only when a person runs `/land:resolve-conflict <pr>` on a PR stalled on a merge conflict.
 disable-model-invocation: true
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---

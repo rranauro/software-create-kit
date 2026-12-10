@@ -27,14 +27,14 @@ cd "$ROOT"
 # CLI. Another agent reads only the Agent Skills spec's frontmatter keys and
 # expands none of Claude Code's placeholders, so a skill here that leans on
 # either behaves one way in Claude Code and another everywhere else.
-PORTABLE_PLUGINS="plan rails pr-upkeep"
+PORTABLE_PLUGINS="plan rails land"
 SPEC_KEYS=" name description license compatibility metadata allowed-tools "
 # A skill in a portable plugin that is never installed outside Claude Code may
 # keep Claude Code's own frontmatter keys. resolve-conflict is person-run and
 # pinned to Sonnet, so it needs `model:` and `disable-model-invocation:`, and
 # the README installs only its siblings through the `skills` CLI. It is exempt
 # from the key check alone: a placeholder or an overlong description still fails.
-SPEC_KEY_EXEMPT=" pr-upkeep/resolve-conflict "
+SPEC_KEY_EXEMPT=" land/resolve-conflict "
 
 PLUGINS=""
 for d in plugins/*/.claude-plugin/plugin.json; do

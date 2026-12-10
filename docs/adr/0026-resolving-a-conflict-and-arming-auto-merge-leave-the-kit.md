@@ -1,12 +1,12 @@
 # Resolving a conflict and arming auto-merge leave the kit
 
-Resolving a PR's merge conflict and arming its auto-merge are PR upkeep, like
-answering its review comments, not part of planning, building or reviewing. So
-both leave the kit for the plugin ADR 0025 created, renamed `pr-upkeep` to name
-what its three skills share. It still declares no dependencies and names
-nothing in the kit.
+Resolving a PR's merge conflict and arming its auto-merge are part of landing
+one's own PR, like answering its review comments, not part of planning,
+building or reviewing. So both leave the kit for the plugin ADR 0025 created,
+named `land` for what its three skills share: the author's last stretch on
+their own PR. It still declares no dependencies and names nothing in the kit.
 
-`/pr-upkeep:resolve-conflict` is person-run and runs on Sonnet: its job is
+`/land:resolve-conflict` is person-run and runs on Sonnet: its job is
 mechanical. It brings the base in by a merge commit — never a rebase, never a
 forced push, since a rebase of a pushed branch rewrites its commits and can
 only be pushed by force, overwriting whatever a peer, a bot or a review pass
@@ -23,10 +23,10 @@ and is disarmed — unless `## Hold check` says `- required`. `kit-hold` keeps
 its meaning; `/build:new-pull-request` still carries it onto a PR.
 
 The kit no longer runs a ship gate. `## Ship gate` is read by
-`/pr-upkeep:resolve-conflict` alone, once on the head it pushed and only while
+`/land:resolve-conflict` alone, once on the head it pushed and only while
 that head is still the PR's; without one, CI is the gate.
 
-`pr-upkeep` stays portable, since `respond` and the auto-merge skill install
+`land` stays portable, since `respond` and the auto-merge skill install
 through the Agent Skills CLI. `resolve-conflict` carries `model:` and
 `disable-model-invocation:`, which are no Agent Skills keys, so the lint exempts
 exactly that skill from the spec-key check, and the README installs only the
