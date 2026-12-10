@@ -24,7 +24,7 @@ and lint still fails a `version`.
 
    ```sh
    tag="$(date +%Y.%m.%d)"
-   prev="$(gh release list --limit 1 --json tagName --jq '.[0].tagName')"
+   prev="$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')"
    ```
 
 3. **Create the tag and the release together**, with notes generated from the

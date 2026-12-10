@@ -72,8 +72,9 @@ On the latest line, Claude Code's own update controls apply:
   installed.
 
 **Moving to a newer release.** Read its notes, then remove the marketplace, add
-it again at the new tag, and install your plugins again. Removing a marketplace
-uninstalls every plugin installed from it, so note which ones you had first:
+it again at the new tag, and install your plugins again, each at the scope you
+had it in. Removing a marketplace uninstalls every plugin installed from it, so
+note which ones you had first:
 
 ```
 /plugin marketplace remove software-create-kit
