@@ -28,6 +28,7 @@ None: the other plugins' pieces load it.
 [Editing the kit](../../docs/editing-the-kit.md) says which half of the payload
 a restart applies to, and the rules for descriptions and model pins.
 [Hooks](../../docs/hooks.md) says why a commit gate is a hook and not a command.
+[Releasing](../../docs/releasing.md) says how to cut a release users can pin to.
 The kit's decisions, each with the alternative it rejected, are recorded in
 [docs/adr/](../../docs/adr/).
 

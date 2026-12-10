@@ -8,7 +8,7 @@ for an update to leave behind. The refusal of a plugin-root `bin/` below still
 holds, and `scripts/lint.sh` still enforces it. The rest is kept for the
 reasoning, not as a rule.
 
-Every merge to `main` is a kit release (ADR 0006), and each install lands in a
+Every merge to `main` is a kit update (ADR 0006), and each install lands in a
 new directory of the plugin cache named for its commit. The old directories
 stay on disk and Claude Code keeps no link to the current one. The runner loads
 the kit it was launched from, so whatever the operator saved to reach it keeps
