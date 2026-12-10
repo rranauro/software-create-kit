@@ -16,13 +16,13 @@ It comes with `build`, `review` and `hygiene`. It needs nothing else.
 
 ## Commands you type
 
-- `/core:setup` — print a proposed kit configuration for the project, filled from what the repo already states, and the commands to create the kit labels it lacks; writes nothing.
+- `/core:setup` — print a proposed kit configuration for the project, filled from what the repo already states, and the commands to create the kit labels it lacks; writes nothing. The kit applies labels but never creates one; [Labels](../../docs/labels.md) says why.
 
 Everything else in it is loaded by the other plugins' pieces.
 
 ## What it reads in `CLAUDE.md`
 
-- `## Design skills`, `## Working files`, `## Visual PR and review output`, and the project's label names and base branch, under any heading.
+- `## Design skills`, `## Working files`, `## Visual PR and review output`, and the project's label names and base branch, under any heading. A project with its own names for the kit's label roles says so — "we use `Type: Bug`, not `bug`", or "we don't use `epic`" — and the kit reads and writes those instead.
 - The project's test, lint and security commands, from its rules, its manifest or CI.
 
 ## Working on the kit
