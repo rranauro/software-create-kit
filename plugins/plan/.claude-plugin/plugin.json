@@ -1,0 +1,8 @@
+{
+  "name": "plan",
+  "description": "The planning phase: think a technical topic through with a person (architect), pressure-test a direction (grilling), check a question is fit to put to a person (asking-a-human), settle a project's domain terms and decisions (domain-modeling), and end in lean tickets (writing-tickets, to-tickets) only if the conversation earns them, or in a written summary.",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT"
+}

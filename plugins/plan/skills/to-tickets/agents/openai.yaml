@@ -1,0 +1,7 @@
+interface:
+  display_name: "To Tickets"
+  short_description: "Split a plan into tracer-bullet tickets"
+policy:
+  # Local change: upstream sets false. The architect skill hands a set off to
+  # this one, so the agent must be able to reach it implicitly.
+  allow_implicit_invocation: true

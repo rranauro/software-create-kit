@@ -1,0 +1,20 @@
+{
+  "extraKnownMarketplaces": {
+    "software-create-kit": {
+      "source": {
+        "source": "directory",
+        "path": "./"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "build@software-create-kit": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(scripts/lint.sh*)",
+      "Bash(./scripts/lint.sh*)",
+      "Bash(bash scripts/lint.sh*)"
+    ]
+  }
+}

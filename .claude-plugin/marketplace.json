@@ -1,0 +1,73 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "software-create-kit",
+  "description": "Ticket-to-merge workflow for Claude Code: architecture discussion, worktree setup, TDD, automated PR review, and the design vocabulary that keeps behavior on the right object.",
+  "owner": {
+    "name": "Ron Ranauro"
+  },
+  "plugins": [
+    {
+      "name": "plan",
+      "description": "The planning phase: think a technical topic through with a person, pressure-test the direction, check each question is fit to put to a person, settle the project's domain terms and decisions, and end in lean tickets only if the conversation earns them — otherwise in a written summary. Tickets file where the project's instructions say, or are given as text. Needs no GitHub workflow and installs without build.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "workflow",
+      "source": "./plugins/plan"
+    },
+    {
+      "name": "rails",
+      "description": "The Rails design skills, on their own: where behavior belongs, what shape an object should take, whether one RSpec example is load-bearing, and whether a load-bearing one may be excluded from the default suite run. Installs without build.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "development",
+      "source": "./plugins/rails"
+    },
+    {
+      "name": "pr-upkeep",
+      "description": "Keeping your own pull request moving, on its own: answer every unresolved review comment and reply naming the commit that settled it; merge the base into a conflicted PR, resolving only mechanical conflicts, and push without force; arm auto-merge where the project and repository allow. Installs without build.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "workflow",
+      "source": "./plugins/pr-upkeep"
+    },
+    {
+      "name": "core",
+      "description": "The readers of what a project says about how the kit runs there, which every other phase of the kit leans on: its rules and which file wins, its test, lint and security gates, where its working files go, which design skills it configures, and where a ticket's plan, walkthrough and assumptions record are stored on the issue. Installed with build as its dependency.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "workflow",
+      "source": "./plugins/core"
+    },
+    {
+      "name": "hygiene",
+      "description": "Periodic codebase upkeep, on its own: the codebase scan walks an area for the counts the project's codebase-design skill defines, discards what it says is not a finding, publishes an HTML report ranked strongest to weakest, and files the strongest band as tickets under an epic; spec pruning reads a group of the spec suite against the project's load-bearing-tests skill, proves each candidate by mutation, and files what is proven as a prune ticket and a rewrite ticket. Installs without build.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "workflow",
+      "source": "./plugins/hygiene"
+    },
+    {
+      "name": "review",
+      "description": "Reviewing a pull request: two independent agents vote on whether a person must look before it is approved, and the page gives the walkthrough steps that settle each reason and, on a colleague's PR, questions drafted for its author. Posted on the PR as its Claude review when the session that opened it asks. Needs only core: installed with build as its dependency, and installs without it.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "workflow",
+      "source": "./plugins/review"
+    },
+    {
+      "name": "build",
+      "description": "The ticket-to-PR pipeline. build:start-ticket takes one ticket, named by its number, to an open PR through the designer, implementer and verifier agents, recording every assumption on the issue; /build:walk-ticket walks the branch in the running app with a person; the worktree skills set up, serve and reclaim each ticket's worktree. Installs plan, core and review as its dependencies.",
+      "author": {
+        "name": "Ron Ranauro"
+      },
+      "category": "workflow",
+      "source": "./plugins/build"
+    }
+  ]
+}

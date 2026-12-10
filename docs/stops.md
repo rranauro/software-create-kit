@@ -1,0 +1,63 @@
+# Where a piece stops for a person
+
+Every kit piece has one behaviour. Where the plan, the criteria or a project
+rule leans one way, it takes that option, records it on the issue's assumptions
+record (`core:ticket-artifacts`), and finishes; a person present can steer it in
+conversation. It stops only where what comes next is a person's alone — listed
+here, each with why. Each prompt states its own stops, and records one as
+`build:stop-ticket` says; this page indexes them, with the reason a person is
+needed.
+
+- **A ticket with no testable acceptance criteria, or no out-of-scope** —
+  `build:start-ticket`, `build:designer`. A criterion the run wrote
+  is one nobody agreed to, and a design with nothing to be wrong against is
+  only unreviewed.
+- **A ticket unbuildable as written** — `build:designer`: no option
+  the plan could lean to meets the criteria. Widening, narrowing or splitting
+  changes what the ticket commits to, which only its owner can agree.
+- **An issue already fixed, a duplicate, or one the project's rules say not to
+  build** — `build:designer`. Closing an issue or applying the
+  project's handling for it is the owner's decision; the stop names the
+  evidence.
+- **A `kit-blocked` ticket, or a blocker no merge will close** — a credential,
+  a vendor account, a change in another repo; `build:start-ticket` for the first,
+  `build:designer` for the second.
+  The run lacks the access, and clearing the block is the person's statement.
+- **A migration that needs production reconciled** — `build:designer`,
+  `build:implementer`. Production data is not the run's to touch.
+- **A gate the run cannot satisfy, or a commit hook that refuses** —
+  `build:implementer`. Routing around a gate (`--no-verify`) is never the run's
+  call; the person decides what the gate is for.
+- **Committing to `main` or `master`** — `/build:new-pull-request`, which names
+  the branch. Nothing commits to the base directly; the work belongs on a
+  branch a person can review.
+- **Reclaiming a worktree or deleting a branch** — `build:worktree-reclaim`, and
+  `review:reviewer` and `build:walk-ticket` before they invoke it. Removing a
+  checkout or a branch can lose unpushed work, so a person confirms each one.
+- **A skill a person drives step by step** — `build:walk-ticket` presents one
+  step and stops for the person's report, confirms its list before the walk,
+  and asks before re-arming a step a later commit may have invalidated; it
+  takes each problem from the person, asks before each edit, and asks whether
+  the issue is done before its PR. What is checked is what a person sees in the
+  running app, and the intake is theirs, so it has no plan to lean on.
+- **Posting a review's author questions and probe screenshots on a PR** —
+  `review:reviewer`. A comment on someone's PR speaks in the reviewer's name, so it
+  posts nothing unasked.
+- **Writing the `## Worktrees` declaration** — `/build:setup-worktrees` only
+  drafts it, and only a person starts it. The lines are commands the kit later
+  runs on the project's behalf; a pass that drafted its own would be granting
+  itself them.
+- **Creating a label, or a write the session's permissions refuse** — every
+  piece. A pass may not mint repo-wide vocabulary or route around a refusal; it
+  reports what did not land ([labels](labels.md)).
+
+`pr-upkeep`'s skills are not kit pieces, but stop on the same ground. Where the
+two sides of a merge conflict disagree about behavior,
+`/pr-upkeep:resolve-conflict` aborts the merge, pushes nothing and says why on
+the PR: choosing between two changes' intents is a decision no plan settles. So
+is a resolution whose check fails, a branch that has diverged from its remote,
+a worktree that is locked or dirty (someone's work in progress), a head someone
+pushed to since the resolution, and a PR whose head lives in a fork, which only
+the fork's owner can push to. `pr-upkeep:auto-merge` leaves a PR that carries
+`kit-hold` unarmed for a person to merge, unless a required `## Hold check`
+keeps it from merging while the label is on; only a person removes the label.

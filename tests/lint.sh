@@ -1,0 +1,190 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+# The lint checks that guard against a regression nothing else would notice: a
+# check that stops failing passes the tree just as a fixed one does. Each case
+# runs lint over a copy of this tree with one line added to one prompt file, so
+# the tree itself is never touched and a failure is the added line's.
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+passed=0
+failed=0
+ok()  { echo "  ok   $1"; passed=$((passed + 1)); }
+bad() { echo "  FAIL $1" >&2; failed=$((failed + 1)); }
+
+COPY="$(cd "$(mktemp -d)" && pwd -P)"
+trap 'rm -rf "$COPY"' EXIT
+# Tracked and untracked files alike, less any tracked path already deleted.
+(cd "$ROOT" && git ls-files -co --exclude-standard -z |
+  while IFS= read -r -d '' f; do [ -e "$f" ] && printf '%s\0' "$f"; done |
+  tar --null -T - -cf -) | tar -xf - -C "$COPY"
+
+lint() { (cd "$COPY" && ./scripts/lint.sh >/dev/null 2>&1); }
+
+with_line() { # prompt-file line -> exit status of lint with that line appended
+  local f="$COPY/$1" keep rc
+  keep="$(mktemp)"
+  cp "$f" "$keep"
+  printf '\n%s\n' "$2" >>"$f"
+  lint
+  rc=$?
+  cp "$keep" "$f"
+  rm -f "$keep"
+  return "$rc"
+}
+
+echo "==> lint passes on the tree"
+
+if lint; then
+  ok "scripts/lint.sh passes on the tree as it stands"
+else
+  bad "scripts/lint.sh passes on the tree as it stands"
+  (cd "$COPY" && ./scripts/lint.sh 2>&1 | grep -E 'FAIL' | head -10 | sed 's/^/       /' >&2)
+fi
+
+echo "==> a prompt file names a kit script only from \${CLAUDE_PLUGIN_ROOT}/agent-scripts/"
+
+PROMPT=plugins/core/skills/project-rules/SKILL.md
+NAME=base-show.sh
+
+run_line() { printf 'Then run `%s 123` and wait for it.' "$1"; }
+
+if with_line "$PROMPT" "$(run_line "\${CLAUDE_PLUGIN_ROOT}/agent-scripts/$NAME")"; then
+  ok "running \${CLAUDE_PLUGIN_ROOT}/agent-scripts/$NAME passes"
+else
+  bad "running \${CLAUDE_PLUGIN_ROOT}/agent-scripts/$NAME passes"
+fi
+
+for path in \
+  "\${CLAUDE_PLUGIN_ROOT}/scripts/$NAME" \
+  "plugins/core/agent-scripts/$NAME" \
+  "scripts/$NAME" \
+  "/opt/software-create-kit/plugins/core/agent-scripts/$NAME"; do
+  if with_line "$PROMPT" "$(run_line "$path")"; then
+    bad "running $path fails lint"
+  else
+    ok "running $path fails lint"
+  fi
+done
+
+echo "==> a kit script two plugins ship is the same bytes in each"
+
+SHARED=agent-scripts/base-show.sh
+
+if lint && cmp -s "$COPY/plugins/core/$SHARED" "$COPY/plugins/build/$SHARED" \
+  && cmp -s "$COPY/plugins/core/$SHARED" "$COPY/plugins/review/$SHARED"; then
+  ok "identical copies of $SHARED in core, build and review pass"
+else
+  bad "identical copies of $SHARED in core, build and review pass"
+fi
+
+if with_line "plugins/review/$SHARED" '# a comment only this copy carries'; then
+  bad "a third copy of $SHARED that differs from the first fails lint"
+else
+  ok "a third copy of $SHARED that differs from the first fails lint"
+fi
+
+if with_line "plugins/build/$SHARED" '# a comment only this copy carries'; then
+  bad "a copy of $SHARED that differs from the other fails lint"
+else
+  ok "a copy of $SHARED that differs from the other fails lint"
+fi
+
+echo "==> only a skill that starts its own turn names a model"
+
+with_frontmatter() { # prompt-file key-line -> exit status of lint with it in the frontmatter
+  local f="$COPY/$1" keep rc
+  keep="$(mktemp)"
+  cp "$f" "$keep"
+  awk -v line="$2" 'NR==1{print; print line; next} {print}' "$keep" >"$f"
+  lint
+  rc=$?
+  cp "$keep" "$f"
+  rm -f "$keep"
+  return "$rc"
+}
+
+if with_frontmatter plugins/build/skills/setup-worktrees/SKILL.md "model: opus"; then
+  ok "a person-only inline skill naming a model passes"
+else
+  bad "a person-only inline skill naming a model passes"
+fi
+
+if with_frontmatter plugins/build/skills/worktree-reclaim/SKILL.md "model: opus"; then
+  bad "a model-invocable inline skill naming a model fails lint"
+else
+  ok "a model-invocable inline skill naming a model fails lint"
+fi
+
+echo "==> a piece names the kit's repository in its license: line"
+
+# The added line comes first, and the first license: line is the one read.
+if with_frontmatter plugins/build/agents/verifier.md "license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/other-kit"; then
+  bad "a piece naming any other repository in its license: line fails lint"
+else
+  ok "a piece naming any other repository in its license: line fails lint"
+fi
+
+echo "==> a portable skill carries only Agent Skills keys, bar the one exemption"
+
+if lint; then
+  ok "the exempt pr-upkeep/resolve-conflict, with model: and disable-model-invocation:, passes"
+else
+  bad "the exempt pr-upkeep/resolve-conflict, with model: and disable-model-invocation:, passes"
+fi
+
+# Person-only, so the model check passes it and only the key check can fail it.
+if with_frontmatter plugins/pr-upkeep/skills/auto-merge/SKILL.md "disable-model-invocation: true"; then
+  bad "a non-exempt portable skill carrying a Claude Code key fails lint"
+else
+  ok "a non-exempt portable skill carrying a Claude Code key fails lint"
+fi
+
+if with_line plugins/pr-upkeep/skills/resolve-conflict/SKILL.md 'The PR is $ARGUMENTS.'; then
+  bad "the exempt skill still fails lint on a Claude Code placeholder"
+else
+  ok "the exempt skill still fails lint on a Claude Code placeholder"
+fi
+
+echo "==> a prompt asks for another skill by its need, never its name"
+
+if with_line plugins/build/skills/start-ticket/SKILL.md 'Then invoke `core:project-gates` on the change.'; then
+  bad "a prompt naming another skill fails lint"
+else
+  ok "a prompt naming another skill fails lint"
+fi
+
+if with_line plugins/hygiene/skills/improve-codebase-architecture/HTML-REPORT.md 'Paths come from `core:working-files`.'; then
+  bad "a skill's supporting file naming another skill fails lint"
+else
+  ok "a skill's supporting file naming another skill fails lint"
+fi
+
+if with_frontmatter plugins/build/skills/stop-ticket/SKILL.md 'description: Use when `build:new-pull-request` hands off.'; then
+  bad "a description naming another skill fails lint"
+else
+  ok "a description naming another skill fails lint"
+fi
+
+if with_line plugins/build/skills/start-ticket/SKILL.md 'Launch the `build:verifier` agent on it.'; then
+  ok "a prompt naming an agent passes"
+else
+  bad "a prompt naming an agent passes"
+fi
+
+if with_line plugins/core/skills/project-gates/SKILL.md 'Callers ask `core:project-gates` for this.'; then
+  ok "a skill naming itself passes"
+else
+  bad "a skill naming itself passes"
+fi
+
+if with_line plugins/build/skills/start-ticket/SKILL.md 'A person resumes it with `/build:walk-ticket <n>`.'; then
+  ok "a command a person types, with its leading /, passes"
+else
+  bad "a command a person types, with its leading /, passes"
+fi
+
+echo
+echo "$passed passed, $failed failed"
+[ "$failed" -eq 0 ]

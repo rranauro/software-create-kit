@@ -1,0 +1,12 @@
+{
+  "name": "hygiene",
+  "description": "Periodic codebase upkeep: survey an area for misshapen objects on the codebase-design skill the project configures, publish an HTML report ranked strongest to weakest (improve-codebase-architecture), and file the strongest as tickets under an epic, each buildable by its number; and prune the spec suite one group at a time on the load-bearing-tests skill the project configures, proving each candidate by mutation and filing a prune and a rewrite ticket (prune-specs).",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "core",
+    "plan"
+  ]
+}

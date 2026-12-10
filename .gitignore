@@ -1,0 +1,10 @@
+.DS_Store
+
+# Local working notes, not part of the plugin payload
+tmp/
+/tickets/
+reviews/
+
+# Worktrees created by /kit commands
+.claude/worktrees/
+.claude/settings.local.json

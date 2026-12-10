@@ -1,0 +1,8 @@
+{
+  "name": "pr-upkeep",
+  "description": "Keep your own pull request moving: answer its review comments and push the fixes, merge its base in when it conflicts and push the mechanical resolution, and arm auto-merge on it where the project and repository allow.",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "review",
+  "description": "Assessing a pull request for its reviewer: two independent votes, by the criteria-reviewer and stakes-reviewer agents, on whether a person must look before it is approved, with the walkthrough steps that settle each reason (reviewer), posted on the PR as its Claude review when the session that opened it asks.",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "core"
+  ]
+}

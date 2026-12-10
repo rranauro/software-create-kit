@@ -1,0 +1,8 @@
+{
+  "name": "core",
+  "description": "What every phase of the kit reads about the project it runs in: which files hold the project's rules and which one wins (project-rules), its test, lint and security gates (project-gates), where its working files go (working-files), which design skills it configures (design-skills), and where a ticket's plan, walkthrough and assumptions record are stored (ticket-artifacts).",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT"
+}

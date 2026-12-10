@@ -1,0 +1,13 @@
+{
+  "name": "build",
+  "description": "The ticket-to-PR pipeline for Claude Code: take one GitHub ticket, named by its number, to an open PR in an isolated worktree through the designer, implementer and verifier agents, recording every assumption on the issue; walk the branch in the running app; open the PR and reclaim the worktree once it is done.",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "plan",
+    "core",
+    "review"
+  ]
+}

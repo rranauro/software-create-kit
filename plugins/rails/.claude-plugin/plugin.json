@@ -1,0 +1,8 @@
+{
+  "name": "rails",
+  "description": "The Rails design axes: where behavior belongs, what shape an object should take, whether one RSpec example is load-bearing, and whether a load-bearing one may be excluded from the default suite run.",
+  "author": {
+    "name": "Ron Ranauro"
+  },
+  "license": "MIT"
+}

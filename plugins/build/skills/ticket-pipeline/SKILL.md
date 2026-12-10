@@ -1,0 +1,138 @@
+---
+name: ticket-pipeline
+description: The kit's additions to a ticket or a set of tickets filed in a repository the kit works in — its GitHub tracker, the kind field and its label, the walkthrough ticket and the design offer — so the kit can build each one by its number. Use alongside the skill that drafts the ticket or cuts the set, from before the draft or the breakdown is shown for approval until the last ticket is filed. Never use it on its own to draft a ticket or break work into tickets.
+license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
+---
+
+# Ticket Pipeline
+
+One skill drafts a ticket and another cuts a set into tickets; both are
+portable and know nothing of the kit. This skill is what the kit adds
+on top, in a repository the kit works in: where the tickets go, and the fields
+its commands read. It drafts nothing itself. Run it beside whichever of the two
+is doing the work, and follow it through to the last ticket filed.
+
+Every label below is a canonical name; read it in the project's spelling — load, through the Skill tool, the skill that
+finds what a project's rules say.
+
+## The kit's tracker
+
+In a repository the kit works in, tickets go to that repository's GitHub issues,
+filed with `gh`, unless the project's instructions declare another tracker.
+This is the tracker a ticket skill finds when it looks for one an installed
+workflow names. A project that declares another tracker has opted out of the
+rest of this skill: the kit builds a ticket from GitHub issues only.
+
+Every ticket, a single one included, gets its kind below. The rest of this
+skill, from *The walkthrough ticket* on, is for a set.
+
+## Kind
+
+Give each ticket one more field — in the draft shown for approval, or in the
+set's breakdown shown for approval:
+
+- **Kind**: how its acceptance is asserted — exactly one, from the kinds and
+  rules the kit's glossary (`GLOSSARY.md` *Ticket axes*) defines.
+
+The person settles it with the draft or the rest of the breakdown. *Labels at
+publish* puts it on the tickets, so nothing downstream has to re-derive it.
+
+**The kind answers one question: can this ticket's acceptance be asserted
+without a human eye?** No is `user-experience`. A subject label — `cli`,
+`performance` — is not a kind and stacks freely beside it. **Where the project
+has no label for the chosen kind**, the ticket carries none. **The kind does
+not decide `kit-hold`**: whether the result is walked before it merges is
+a person's to decide, whatever the kind.
+
+## The walkthrough ticket, when the set needs one
+
+A slice's acceptance criteria are asserted on the slice. What none of them can
+assert is how the **composed** feature behaves — whether the steps connect,
+whether it reads well, whether it is worth using — because that is not knowable
+until the slices exist. Gating on it is not available: a gate needs a spec, and
+this class of finding has none until the feature is built. The alternative left
+is to detect it afterward, which needs a ticket to land on. Without one, the only
+way to buy the look is to hold every slice for one verification at the end.
+
+So cut it with the slices, before the breakdown is shown, as the last ticket in
+the set.
+
+**Ask once per set: does the composed behaviour have acceptance only a person
+looking at it can assert?** Where every slice and their composition are
+machine-assertable, there is no walkthrough ticket. That is the common case and
+the default — do not cut one per set as a ritual, because an issue nobody needed
+is an issue somebody has to close.
+
+Where the answer is yes, draft it as a member of the set:
+
+- **Blocked by every slice**, named in its prose "Blocked by" section and in
+  the line *Naming its slices* below gives it.
+- **For a person, and carrying the kind whose acceptance is a look** —
+  `ready-for-human` and `user-experience` in the canonical vocabulary. The two
+  labels together are how `walkthrough-ticket.sh` tells this ticket from a
+  user-experience slice.
+- **Its acceptance is the walk itself**, not a list of outcomes — *walk the
+  integrated feature and record what is wrong*. The findings do not exist until
+  someone walks it, and criteria written here would be a guess at them.
+
+Apply both labels when you publish it. Unlike the slices, **the design offer
+never includes it**: design turns a specified ticket into a settled one by
+storing a plan, and there is no approach to settle before anyone has looked.
+
+**Write both of its exits into the body**, so whoever picks it up knows where it
+goes:
+
+- Nothing is wrong → close it.
+- The walk found things → paste them into the body as a checklist. The issue is
+  then a catch-all — unrelated outcomes, no single deliverable — and a person
+  runs it with `/build:walk-ticket <n>` as one. One issue, two states, no second command.
+
+`gh issue list --label ready-for-human` is how a person finds one waiting.
+
+### Naming its slices
+
+The slices' PRs ask `${CLAUDE_PLUGIN_ROOT}/agent-scripts/walkthrough-ticket.sh`
+whether their set has a walkthrough ticket, so a slice is not held for a look
+the walkthrough ticket will take. The script reads it from this line in the
+walkthrough ticket's body, beside the prose:
+
+```
+<!-- kit-blocked-by: 101,102 -->
+```
+
+Issue numbers only, comma-separated, no `#`: every slice in the set. Prose
+cannot carry it, since a bare `#123` appears in ordinary issue text all the
+time. A ticket cannot cite a number that does not exist yet, so create every
+issue first, collect the numbers, then edit the walkthrough ticket to add the
+line. No other ticket carries it.
+
+## Labels at publish
+
+Apply each ticket's kind label as it is published — the kind the person
+approved with the draft or the breakdown. The walkthrough ticket carries its
+own labels, above. A blocker no merge will close — a credential, a vendor
+account, a change in another repo, a decision still open — is written in the
+prose "Blocked by" section, with `kit-blocked` on the issue; building a ticket
+by its number stops on a `kit-blocked` one and quotes the reason.
+
+## The design offer, never a requirement
+
+A published ticket has criteria but no plan. That is enough to start: the
+out-of-scope section each ticket of a set carries is what lets the build judge
+it, and building a ticket by its number launches the `designer` agent on one
+that has no plan first.
+
+So once the last ticket is filed, design is an offer, for a user who wants plans
+stored while this conversation is still the most informed anyone will be about
+these tickets. If they take it, launch the `designer` agent (`build:designer`)
+with the issue number and the current checkout, one ticket at a time, each
+finishing before the next. The designer starts in a fresh context with only the
+issue and the checkout, so put what only this conversation knows and the issue
+does not already say — the context, the alternatives rejected, the evidence —
+into each launch prompt beside them. Launch them in dependency order — a
+blocker's design constrains what its dependents can assume — and stop at the
+frontier if the set is more than they want to spend on now. Declined, the set
+is already finished.
+
+The walkthrough ticket is not part of the offer — *The walkthrough ticket* says
+why.
