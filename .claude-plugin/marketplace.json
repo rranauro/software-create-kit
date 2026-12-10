@@ -35,7 +35,7 @@
     },
     {
       "name": "core",
-      "description": "The readers of what a project says about how the kit runs there, which every other phase of the kit leans on: its rules and which file wins, its test, lint and security gates, where its working files go, which design skills it configures, and where a ticket's plan, walkthrough and assumptions record are stored on the issue. Installed with build as its dependency.",
+      "description": "The readers of what a project says about how the kit runs there, which every other phase of the kit leans on: its rules and which file wins, its test, lint and security gates, where its working files go, which design skills it configures, and where a ticket's plan, walkthrough and assumptions record are stored on the issue. /core:setup prints a proposed kit configuration and the missing kit labels for a project, and writes nothing. Installed with build as its dependency.",
       "author": {
         "name": "Ron Ranauro"
       },

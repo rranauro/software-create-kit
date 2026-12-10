@@ -242,6 +242,61 @@ else
   ok "a version in a marketplace entry fails lint"
 fi
 
+echo "==> setup's labels and sections match the READMEs'"
+
+if with_line README.md 'gh label create foo --description "A label only the README lists"'; then
+  bad "a label line only README.md carries fails lint"
+else
+  ok "a label line only README.md carries fails lint"
+fi
+
+if with_line plugins/core/skills/setup/SKILL.md 'gh label create foo'; then
+  bad "a label line only setup carries fails lint"
+else
+  ok "a label line only setup carries fails lint"
+fi
+
+with_line_after() { # file line-to-match line -> exit status of lint with line inserted after it
+  local f="$COPY/$1" keep rc
+  keep="$(mktemp)"
+  cp "$f" "$keep"
+  awk -v m="$2" -v line="$3" '{print} $0 == m {print line}' "$keep" >"$f"
+  lint
+  rc=$?
+  cp "$keep" "$f"
+  rm -f "$keep"
+  return "$rc"
+}
+
+# Appending would land under the README's last heading, outside the list.
+if with_line_after plugins/pr-upkeep/README.md '`## Auto-merge`, `## Hold check`, `## Ship gate`.' 'And `## Foo`.'; then
+  bad "a section a plugin README reads that setup never mentions fails lint"
+else
+  ok "a section a plugin README reads that setup never mentions fails lint"
+fi
+
+# Under pipefail a grep that matches nothing could end lint before it says why.
+SETUP_MD="$COPY/plugins/core/skills/setup/SKILL.md"
+keep="$(mktemp)"
+cp "$SETUP_MD" "$keep"
+grep -v '^gh label create ' "$keep" >"$SETUP_MD"
+out="$(cd "$COPY" && ./scripts/lint.sh 2>&1)"
+rc=$?
+cp "$keep" "$SETUP_MD"
+rm -f "$keep"
+if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -q 'carries no gh label create line' &&
+   printf '%s\n' "$out" | grep -q '^checks failed'; then
+  ok "setup with no label lines fails lint with a message, and lint runs to its summary"
+else
+  bad "setup with no label lines fails lint with a message, and lint runs to its summary"
+fi
+
+if without_lines plugins/review/README.md '^## What it reads in `CLAUDE.md`$'; then
+  bad "a plugin README without its What-it-reads heading fails lint"
+else
+  ok "a plugin README without its What-it-reads heading fails lint"
+fi
+
 echo
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

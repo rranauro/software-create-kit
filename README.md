@@ -40,13 +40,26 @@ minimum worth doing first; each plugin's README lists the rest under
 
 `core`, `review` and `pr-upkeep` run on their defaults. `plan` does too, but
 with no tracker named it hands tickets back as text instead of filing them.
-`build` and `hygiene` file tickets and apply labels, so they want the two steps
-below.
+`build` and `hygiene` file tickets and apply labels, so they want the
+configuration and the labels below.
+
+### Run `/core:setup`
+
+Run `/core:setup` in the project. `core` comes with `build`, `review` and
+`hygiene`, or install it alone. It reads what the project already states — its
+tracker, its test, lint and security commands, its glossary and ADRs, the
+design skills the session has — and prints a `CLAUDE.md` block to paste and the
+`gh label create` commands for the kit labels the repo lacks. It writes nothing
+and creates nothing. Then set up worktrees, [below](#worktrees).
+
+The next two steps are the same by hand, for a project that would rather not
+run it.
 
 ### Create the labels
 
 The kit applies labels but never creates one
-([Labels](docs/labels.md) says why). Create them once, in the project's repo:
+([Labels](docs/labels.md) says why). By hand, create them once, in the
+project's repo:
 
 ```sh
 gh label create kit-hold --description "A person merges this PR, not auto-merge"
@@ -64,7 +77,7 @@ its own names for these roles says so in `CLAUDE.md` — "we use `Type: Bug`, no
 
 ### Start a `CLAUDE.md`
 
-Add to the project's `CLAUDE.md` and edit to fit:
+By hand, add to the project's `CLAUDE.md` and edit to fit:
 
 ```markdown
 ## Tickets

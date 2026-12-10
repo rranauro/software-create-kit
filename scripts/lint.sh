@@ -13,7 +13,8 @@ set -euo pipefail
 # copies of one kit script in two plugins that have drifted apart,
 # a `<plugin>:` name that resolves to no piece that plugin or a dependency it
 # declares ships, a prompt that names another skill rather than asking for it
-# by its need, and a portable skill that would only load in Claude Code.
+# by its need, a portable skill that would only load in Claude Code, and a
+# setup command whose labels or sections have drifted from the READMEs'.
 #
 # Shape only, and it stays under a second so it is worth running before every
 # push. Behaviour is asserted in tests/, which CI runs as its own step.
@@ -776,6 +777,51 @@ else
   fail "the skill-name scan did not run"
 fi
 [ "$this_failed" -eq 1 ] || echo "  ok   no prompt names another skill"
+
+SETUP=plugins/core/skills/setup/SKILL.md
+
+echo "==> setup's labels match the README's"
+# The setup command prints the labels a repo lacks, and the README's by-hand
+# block is its fallback. Two copies of one list drift, and each still reads as
+# complete, so an owner who followed one would miss a label the other creates.
+this_failed=0
+if [ -f "$SETUP" ]; then
+  # grep finding nothing must reach the fail below, not end lint under pipefail.
+  readme_labels="$( { grep '^gh label create ' README.md || true; } | sort -u)"
+  setup_labels="$( { grep '^gh label create ' "$SETUP" || true; } | sort -u)"
+  [ -n "$readme_labels" ] || fail "README.md carries no gh label create line"
+  [ -n "$setup_labels" ] || fail "$SETUP carries no gh label create line"
+  while IFS= read -r l; do
+    [ -z "$l" ] || fail "README.md has '$l', which $SETUP lacks"
+  done < <(comm -23 <(printf '%s\n' "$readme_labels") <(printf '%s\n' "$setup_labels"))
+  while IFS= read -r l; do
+    [ -z "$l" ] || fail "$SETUP has '$l', which README.md lacks"
+  done < <(comm -13 <(printf '%s\n' "$readme_labels") <(printf '%s\n' "$setup_labels"))
+else
+  fail "$SETUP does not exist"
+fi
+[ "$this_failed" -eq 1 ] || echo "  ok   README.md and $SETUP list the same gh label create lines"
+
+echo "==> setup covers every section a plugin reads"
+# A plugin that starts reading a new section lists it in its README; setup has
+# to report it too, or a project's owner is never told the setting exists.
+this_failed=0
+if [ -f "$SETUP" ]; then
+  for readme in plugins/*/README.md; do
+    # A renamed heading would leave nothing to read, and the check would pass.
+    grep -q '^## What it reads in `CLAUDE.md`$' "$readme" || {
+      fail "$readme has no '## What it reads in \`CLAUDE.md\`' heading to check setup against"
+      continue
+    }
+    while IFS= read -r section; do
+      [ -n "$section" ] || continue
+      grep -qF "\`$section\`" "$SETUP" ||
+        fail "$readme reads $section, which $SETUP never mentions"
+    done < <(awk '/^## What it reads in `CLAUDE.md`/{f=1; next} f && /^## /{exit} f' "$readme" |
+      grep -oE '`## [^`]+`' | tr -d '`' | sort -u)
+  done
+fi
+[ "$this_failed" -eq 1 ] || echo "  ok   every section a plugin README reads appears in $SETUP"
 
 echo
 if [ "$failed" -eq 0 ]; then
