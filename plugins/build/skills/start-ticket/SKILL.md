@@ -7,7 +7,7 @@ license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/sof
 # Start Ticket
 
 Lead one ticket from its issue to an open pull request. You read, launch the
-kit's agents and accept their work; they design and build. Nobody is there to
+kit's agents — and one built-in discovery pass — and accept their work; they design and build. Nobody is there to
 answer: where a step needs a choice, take the one the issue and plan lean to,
 append it to the issue's assumptions record — load, through the Skill tool,
 the skill that stores and finds a ticket's artifacts — and go on. A person
@@ -45,9 +45,16 @@ It is one call. Every read, edit and agent from here works in `<worktree>`.
 
 A plan is the issue's stored plan, found through the artifacts skill, or a block
 in the body naming the agreed approach and the alternatives it beat; a body
-that only reads as settled is not one. With none, launch `designer` with the
-issue number and `<worktree>`. One that stores no plan ends the run: stop the
-ticket the same way, with its reason.
+that only reads as settled is not one. With none, first map the code: launch
+the built-in `Explore` with `model: haiku` — it is no kit agent and pins no
+model — briefed with the issue's title and body and `<worktree>`, to list the
+files, call sites and records or schemas the ticket touches, each as a path
+with `file:line`, and to locate, not judge. Then launch
+`designer` with the issue number, `<worktree>` and that result, labelled a map
+to start reading from, not evidence. A pass that fails or returns nothing adds
+no map: launch `designer` with the issue number and `<worktree>` alone. One
+that stores no plan ends the run: stop the ticket the same way, with its
+reason.
 
 ## 4 · Build and review
 
@@ -74,8 +81,8 @@ or left, and why. With none, nothing is recorded. Adopted ones go back to
 
 Then launch `verifier` with the same three, on the final head. Blocker and
 Should-fix findings go back to `implementer`, then to `verifier` — two rounds
-at most. No shape alternative goes to the PR. The agents pin their own model:
-launch them with none.
+at most. No shape alternative goes to the PR. The kit's agents pin their own
+model: launch them with none.
 
 ## 5 · The PR
 

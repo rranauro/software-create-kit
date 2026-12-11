@@ -44,7 +44,10 @@ exists, widening means re-pricing. What the code cannot settle it takes as the
 criteria lean and records on the issue's assumptions record, where a person
 reads it before the PR merges. The facts about a ticket — its kind, who writes
 it, what blocks it — come with it when it is filed, from whoever knows them
-then, rather than from a later pass re-deriving them.
+then, rather than from a later pass re-deriving them. Finding the code a
+ticket touches needs no judgement, so `build:start-ticket` maps it first on a
+cheap model and the designer starts reading there; it re-reads whatever its plan cites,
+so a lossy map never becomes a plan's premise.
 
 **The pass closest to implementation wins.** Neither `/plan:architect` nor the
 designer is the final word on scope: architect draws the boundary with no code
