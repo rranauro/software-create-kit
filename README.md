@@ -3,7 +3,7 @@
 A [Claude Code](https://claude.com/claude-code) plugin marketplace for solo developers on serious
 projects through to teams of developers. Its skills are written to the
 [Agent Skills](https://agentskills.io) open standard, and the kit has been used
-with Claude Code on very large Ruby on Rails projects. Add it, install the
+with Claude Code on significant projects. Add it, install the
 plugins you want, and ask Claude what they do.[^1]
 
 ## What this solves
@@ -11,17 +11,17 @@ plugins you want, and ask Claude what they do.[^1]
 Orchestrating AI coding agents on a significant software project takes
 structured planning and review, not just capable models. Once a person plans
 with the agent and the agent then builds and reviews large features unattended,
-the bottleneck moves from writing code to judging it. software-create-kit lets
-agents do what they do best and leaves developers what only they can give: the
-architecture, and the human judgement modern software requires.
+the bottleneck moves from writing code to reviewing it. `software-create-kit` provides for unattended implementation and code reviews, alerting the human in the loop when competing implementations require human judgement or when satisfying acceptance criteria can only be evaluated by human judgement. This allows 
+agents to do what they do best and leaves developers what only they can give: the
+architecture decision making, and the human judgement modern software requires.
 
 The kit borrows ideas from
 [mattpocock/skills](https://github.com/mattpocock/skills): especially grilling a
 direction before committing to it, domain modeling (a glossary and Architectural
-Decision Records "ADRs"), and cutting a plan into tickets.
+Decision Records "ADRs"), and cutting a big idea into smaller tickets with blocking edges that processes tickets in the correct order. Another important idea borrowed from [matt](https://www.mattpocock.com/) is the idea of agentic, periodic review and remediation of the code base. See [hygiene](plugins/hygiene/).
 
-The kit was built on Ruby on Rails projects, and it is modular: the pieces that
-assume Rails or RSpec are few, and a project chooses or replaces them. For
+The kit was built for any technology stack and it is modular: the pieces that
+assume a specific stack, ie., Ruby on Rails or RSpec are few, and a project chooses or replaces them. For
 example, the [`rails`](plugins/rails/) plugin reminds the agent how to do things
 the "rails way".
 
