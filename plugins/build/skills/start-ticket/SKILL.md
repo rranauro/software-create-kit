@@ -1,6 +1,6 @@
 ---
 name: start-ticket
-description: Take one GitHub issue, named by number, to an open pull request with nobody answering anything — a worktree Claude Code makes and wires, a plan from the designer where the issue has none, the implementer, a simplification pass and a shape review, the verifier, then the PR — recording every assumption on the issue. Use when someone asks to build, implement, start or work on a ticket or issue by its number ("let's build ticket 41"), unless the project's own instructions route ticket work elsewhere.
+description: Take one GitHub issue, named by number, to an open pull request with nobody answering anything — a worktree Claude Code makes and wires, a plan from the designer where the issue has none, the implementer, a simplification pass and a shape review, the verifier, then the PR — recording every assumption on the issue. Use when someone asks to build, implement, start or work on a ticket or issue by its number ("let's build ticket 41"), unless the project's own instructions route ticket work elsewhere — not when they ask to talk a ticket over or question it before starting it.
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
