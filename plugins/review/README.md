@@ -20,7 +20,12 @@ dependency, and needs GitHub (via `gh`).
 
 ## What it reads in `CLAUDE.md`
 
-`## Review sources`, `## Review triggers`, `## Visual PR and review output`, `## Working files`.
+`## Review sources`, `## Review triggers`, `## Review output`, `## Working files`.
+
+A project whose rules still use the older heading `## Visual PR and review output`,
+or the older `Format:` values `markdown` and `html`, keeps working: they read as
+`## Review output`, `document` and `page`. Reviews already written stay under their
+old file name, `visual-review.md`; the kit never moves them.
 
 ## Why it works this way
 
