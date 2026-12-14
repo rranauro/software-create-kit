@@ -230,9 +230,10 @@ Two side effects are worth doing inline if the conversation continues:
 - **A candidate names a concept not in `GLOSSARY.md`?** Capture the term — load, through the Skill tool, the skill that
   keeps the project's glossary and ADRs, which says whether that is a write or
   a record. A record goes
-  in the report, and into the child ticket's acceptance criteria verbatim if §5
-  files that candidate — the report lives in gitignored `<tmp>` and the ticket
-  does not.
+  in the report, and, if §5 files that candidate, verbatim into the child
+  ticket's acceptance criteria as a process step: the change writes the
+  recorded term into the project's `GLOSSARY.md` as recorded. The report lives
+  in gitignored `<tmp>` and the ticket does not.
 - **User rejects a candidate with a load-bearing reason?** Offer an ADR, framed
   as: _"Want me to record this as an ADR so future architecture reviews don't
   re-suggest it?"_ Only offer when the reason would actually be needed by a
@@ -285,8 +286,8 @@ the path is dead from a fresh clone and the comment is what survives.
 One per surviving candidate, in rank order, each carrying:
 
 - **The `improve-codebase` label.** This scan is the only thing that applies it,
-  because the label records where the finding came from and that is what fixes
-  how its acceptance is asserted.
+  because the label records where the finding came from, and only a ticket
+  from here carries the counts the scan observed.
 - **The card's Cost as the problem, its Solution as the intended shape**, and
   the constructor line where the card had one — both under a sentence saying
   only the acceptance criteria bind, and that the shape is what the scan
@@ -294,18 +295,29 @@ One per surviving candidate, in rank order, each carrying:
   that sentence of any ticket carrying implementation detail, and this one
   always does. Without it the shape arrives wearing an authority a read-only
   scan cannot confer, and gets built.
-- **The Cost, the Reach, and the counts, stated as what the scan observed, and
-  a criterion telling the implementer to confirm them before designing against
-  them.** The scan reads; it runs nothing. A miscounted
+- **The Cost, the Reach, and the counts that fired, stated in the body as what
+  the scan observed.** Each count goes by the codebase-design skill's name for
+  it, with what it fired on and its number — "arity of 6" on the constructor it
+  counted, "three class methods threading `page`" — so whoever reviews the PR
+  can check the change against it without rerunning the scan. This is the one
+  place on the ticket that holds the counts, and none of it binds. The scan
+  reads; it runs nothing. A miscounted
   caller or a cascade it did not know was declared reaches the ticket
   indistinguishable from a fact, and every reader downstream inherits it — the
   ticket's own premise is the thing least likely to be rechecked. The reach
   travels for the same reason it goes on the card: an implementer redoing the
   walk is paying the cost §2 exists to spare the reader. An undetermined reach
   crosses over too, with what was searched — that is a lead, not a blank.
-- **Acceptance criteria written as the counts that fired** — "arity of 6 gone",
-  "`page` no longer threaded through the three class methods". That is what
-  `improve-codebase` acceptance is, which is why they can be written here.
+- **Acceptance criteria an unattended build can pass without a ruling**, and
+  only those: a guarded keep — every consumer of the code the child changes
+  still gets what it got before, and the existing tests on that code keep every
+  assertion they had, naming the consumers where the Reach names them — and
+  process steps: before designing, re-count what the scan observed and amend
+  the issue; and, where §3 recorded a glossary term for the candidate, write
+  it into `GLOSSARY.md`. A count is not one of them. It is a property of the code's layout,
+  which the skill that drafts a lean ticket treats as a route, so as a
+  criterion it would stop an unattended build for a ruling only a person can
+  make.
 - **Out of scope**, naming the neighbouring cards this ticket leaves alone.
   Someone implementing off a ranked list will otherwise take the next one down.
 
@@ -318,8 +330,9 @@ Whatever a loaded skill offers once the set is filed, this run launches no
 agent on the children; it closes as below.
 
 Filed, a child is ready to build: building a ticket by its number designs one
-that has no plan first, so this run designs none. The child's criteria, written
-as the counts that fired, hold whatever builds it to what the scan stated.
+that has no plan first, so this run designs none. The child's criteria hold
+whatever builds it to what its consumers get today, and its body carries the
+counts that fired for whoever reviews the change to check it against.
 
 **Then report, and stop:** the epic and each child filed, with its issue
 number, in rank order, strongest first, and any candidate reported as already
