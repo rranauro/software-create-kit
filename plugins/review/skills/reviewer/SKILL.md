@@ -369,17 +369,20 @@ reviewer's latest review saw HEAD.
 
 ## Output
 
-Read the `## Visual PR and review output` section of the project's rules:
+Read the `## Review output` section of the project's rules — a section headed
+`## Visual PR and review output` is the same section, read the same way:
 
 ```markdown
-## Visual PR and review output
-- Format: html (the .md is always kept)
+## Review output
+- Format: page (the .md is always kept)
 - Location: docs/reviews/pr-<n>/
 ```
 
-- **Format** — `markdown` or `html`, `markdown` when the section does not say. Always write
-  `visual-review.md`. With `html`, also render a preview beside it:
-  `python3 -I <this skill's base directory>/scripts/render_html.py <location>/visual-review.md --pr <n>`.
+- **Format** — how the review is shown: `document`, the Markdown review only, or `page`,
+  also rendered as an HTML preview beside it; `document` when the section does not say. The
+  older values are the same choices: `markdown` is `document`, `html` is `page`. Always
+  write `review.md`. With `page`, also render `review.html` beside it:
+  `python3 -I <this skill's base directory>/scripts/render_html.py <location>/review.md --pr <n>`.
   On macOS that command opens the preview itself, so do not open it again; elsewhere, open
   the path it prints. `--pr` leads the browser tab's title with the PR number, so several
   open reviews tell apart.

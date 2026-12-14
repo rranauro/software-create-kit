@@ -1,6 +1,6 @@
 ---
 name: working-files
-description: Resolve where the kit keeps a project's working files — the temporary directory and the review output — from the project's `## Working files` and `## Visual PR and review output` sections, and keep one inside the repository out of git without touching a tracked `.gitignore`. Use whenever a command or skill builds one of those paths, before it reads, writes or excludes it.
+description: Resolve where the kit keeps a project's working files — the temporary directory and the review output — from the project's `## Working files` and `## Review output` sections, and keep one inside the repository out of git without touching a tracked `.gitignore`. Use whenever a command or skill builds one of those paths, before it reads, writes or excludes it.
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
@@ -31,7 +31,8 @@ finds what a project's rules say:
 | review output | The pages the review of a pull request writes, per PR | `tmp/reviews/pr-<n>/` |
 
 **The review output is declared elsewhere** — as the `Location:` line of the
-project's `## Visual PR and review output` section — and resolved here like any
+project's `## Review output` section, or of one under its older heading
+`## Visual PR and review output`, read the same — and resolved here like any
 other key, so a project that never declared it gets a location and no question.
 `<n>` is the caller's to fill.
 

@@ -143,7 +143,8 @@ proposed — present, no basis found, or a default that already fits:
 
 - **build:** `## Worktrees`, `## Stopped tickets`.
 - **review:** `## Review sources`, `## Review triggers`,
-  `## Visual PR and review output`.
+  `## Review output` — a section under its older heading,
+  `## Visual PR and review output`, is this one, and present.
 - **land:** `## Auto-merge`, `## Hold check`, `## Ship gate`.
 - **hygiene:** `## Spec groups`.
 

@@ -47,8 +47,8 @@ positively require: inject the database, move behavior off the model so it tests
 without one, treat a concern or a callback as a smell. There was also no way for
 it to conclude a class was already fine.
 
-The fork keeps everything that made it good — the hot-spot scoping, the visual
-before/after report, the ADR and `GLOSSARY.md` side effects — and changes four
+The fork keeps everything that made it good — the hot-spot scoping, the before/after
+HTML report, the ADR and `GLOSSARY.md` side effects — and changes four
 things:
 
 - **The axis.** The codebase-design skill the project configures replaces
