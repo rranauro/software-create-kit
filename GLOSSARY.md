@@ -25,10 +25,12 @@ distinguishes them.
 _Avoid_: feature, new capability
 
 **improve-codebase**:
-A kind whose acceptance is the object-shape counts the project's
-codebase-design skill defines, or the scan's own where it configures none.
-Applied only by the `hygiene:improve-codebase-architecture` scan, which is where
-those counts come from.
+A kind whose acceptance is behavior preserved across the change, as
+`technical-debt`'s is, applied only by the
+`hygiene:improve-codebase-architecture` scan. It carries the object-shape counts
+the scan observed — the project's codebase-design skill's, or the scan's own
+where it configures none — for whoever reviews the change to check it against,
+not as criteria.
 _Avoid_: refactor, cleanup
 
 **technical-debt**:
