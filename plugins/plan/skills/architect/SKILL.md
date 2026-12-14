@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Think a technical topic through with a person — explore the idea, question the premise, read the code and how others solve it — and end in tickets only if the conversation earns them, otherwise in a written summary of what was explored, what was settled and what is still open. Use when the person asks to think a problem or idea through before deciding what to build — not to fix, build or scan it, not to design how to build something already decided, and not to pressure-test a direction already converged on.
+description: Think a technical topic through with a person — explore the idea, question the premise, read the code and how others solve it — and end in tickets only if the conversation earns them, otherwise in a written summary of what was explored, what was settled and what is still open. Use when the person asks to think a problem or idea through before deciding what to build, or to talk over a filed ticket or issue before anyone starts on it ("let's talk about ticket 41 before we pick it up") — a filed ticket is a topic to question, not by that fact a decision. Not to fix, build, start or scan it, not to design how to build what the person has already decided, and not to pressure-test a direction already converged on or check a ticket's boundary.
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
