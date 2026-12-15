@@ -28,6 +28,55 @@ tool, the skill that records a stopped ticket — naming which; a criterion you
 wrote is one nobody agreed to. `kit-blocked` on it: stop the same way, quoting its reason; a person
 present can tell you to go on.
 
+Once these checks pass, write the checkpoint, pending the worktree.
+
+## The checkpoint
+
+A run can end without deciding to: Claude Code can make it hand back mid-step,
+such as while it waits on an agent. A run cut off runs nothing afterwards, so
+its record is written before each step that can be cut off, never on the way
+out. The checkpoint is one comment on the issue, opening with
+`<!-- kit-run -->` on its own first line:
+
+```
+<!-- kit-run -->
+This is a run's last checkpoint. With no run live, the run ended here before
+finishing: not a stop, and a re-run of the ticket resumes the committed work.
+A PR from the branch below created after this comment outranks it: that run
+reached its PR (`gh pr list --head <branch> --state all --json createdAt`).
+
+- Pending: <the step about to start>
+- Head: <git -C <worktree> rev-parse HEAD, or none yet>
+- Work: branch `<branch>`, worktree `<worktree>` (or none yet)
+```
+
+Write it once step 1's checks pass, then rewrite it in place before each step
+that waits: the worktree, the designer where it runs, the implementer, the
+simplification pass and shape review, the verifier each round, and the PR.
+Find it by its marker in `gh issue view <n> --json comments`; its id is the
+number after `#issuecomment-` in its `url`. The first write posts a fresh one,
+then deletes any earlier run's `kit-run` comment — the new record before the
+old one goes — so its `createdAt` marks this run's start; within the run, rewrite only that one, in place:
+
+```
+gh api --method PATCH repos/{owner}/{repo}/issues/comments/<id> -F body=@- <<'EOF'
+<!-- kit-run -->
+…
+EOF
+```
+
+Post the first with `gh issue comment <n> --body-file -`. A checkpoint that
+won't write is named in the run's final report, and the run goes on: a missing
+checkpoint never stops a buildable ticket.
+
+It goes once the run has its outcome. With the PR open, delete it
+(`gh api --method DELETE repos/{owner}/{repo}/issues/comments/<id>`): the PR
+is the record now. On a stop, whether yours or one an agent you launched
+recorded, delete it only once a `<!-- kit-stop -->` comment written after it
+is on the issue — the record, then removing its stand-in; an older one is an
+earlier run's. A stop that went unrecorded leaves it
+in place. A stop after the PR exists goes on the PR and changes nothing here.
+
 ## 2 · The worktree
 
 A worktree on a `<n>-*` branch in `git worktree list --porcelain` is this
@@ -45,13 +94,15 @@ It is one call. Every read, edit and agent from here works in `<worktree>`.
 
 A plan is the issue's stored plan, found through the artifacts skill, or a block
 in the body naming the agreed approach and the alternatives it beat; a body
-that only reads as settled is not one. With none, launch `designer` with the
+that only reads as settled is not one. With none, rewrite the checkpoint, then
+launch `designer` with the
 issue number and `<worktree>`. One that stores no plan ends the run: stop the
 ticket the same way, with its reason.
 
 ## 4 · Build and review
 
-Launch `implementer` with the issue number, `<worktree>` and `origin/<base>` as
+Rewrite the checkpoint before each launch in this step, naming what it waits
+on. Launch `implementer` with the issue number, `<worktree>` and `origin/<base>` as
 the base ref. An implementer that commits nothing ends the run: stop the
 ticket the same way, with its reason.
 
@@ -79,9 +130,11 @@ launch them with none.
 
 ## 5 · The PR
 
-From `<worktree>`, load, through the Skill tool, the skill that pushes an
+Rewrite the checkpoint, then, from `<worktree>`, load, through the Skill tool, the skill that pushes an
 implemented branch and opens its pull request, its body wired to the issue;
-that body links the issue's assumptions record. Where a verifier
+that body links the issue's assumptions record. That skill keeps working after
+the PR exists, so delete the checkpoint the moment the PR is open, before
+anything after it. Where a verifier
 finding is left, add a line naming it: `gh pr view <pr> --json body`, the body
 plus that line to a file in the project's tmp directory — load, through the
 Skill tool, the skill that resolves the kit's working files — then

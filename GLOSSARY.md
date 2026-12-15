@@ -263,3 +263,10 @@ the project declares. Visible, reasoned, and resumable. `build:stop-ticket` is
 the one statement of it; `docs/stops.md` lists where one happens, and
 why.
 _Avoid_: park, block, fail, skip
+
+**Checkpoint**:
+A running ticket's last-reached step, head and worktree, kept on the issue
+while the run lasts. Unlike a Stop, it records no decision: one left behind by
+an ended run means the run was cut off, and a re-run resumes it.
+`build:start-ticket` keeps it.
+_Avoid_: progress comment, heartbeat, status
