@@ -75,11 +75,17 @@ declarations:
   such as `node_modules`, symlinked from the main checkout rather than copied
   or reinstalled.
 
-With neither, the worktree has what git gave it. They reach only a worktree
-Claude Code makes: one the kit has to make with plain `git worktree add`, where
-Claude Code's own tool is unavailable, is unwired, and the kit says so. Claude
-Code's own permission approvals need nothing: it shares them across a
-repository's worktrees.
+With neither, the worktree has what git gave it. Where Claude Code's own tool
+is unavailable — a subagent with a cwd override, a session already in a
+worktree — the kit's `worktree-make.sh` makes the worktree and applies the same
+declarations, or runs the same WorktreeCreate hook, itself. What it cannot
+apply — a declared directory the main checkout lacks, settings it has no `jq`
+to read, or a hook only Claude Code can run: one of another type than
+`command`, or any WorktreeCreate hook in managed policy or an installed
+plugin's hooks — leaves the worktree unwired, and the kit says so before
+anything builds there. It honours `disableAllHooks`. Claude Code's own
+permission approvals need nothing: it shares them across a repository's
+worktrees.
 
 ## A server per worktree
 

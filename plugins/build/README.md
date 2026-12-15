@@ -94,7 +94,8 @@ lives:
   keeps solutions out of tickets.
 - **Worktree plumbing.** `git worktree add` gives you a checkout missing every
   gitignored file the app needs to boot. The kit has Claude Code make each
-  worktree, so the `.worktreeinclude` and `worktree.symlinkDirectories` you
+  worktree, or applies the same declarations itself where Claude Code's tool is
+  unavailable, so the `.worktreeinclude` and `worktree.symlinkDirectories` you
   declare bring them back, and `build:start-ticket` enforces one worktree per
   issue — two is a trap that hides your own changes.
 - **Nothing to adopt.** No label vocabulary, no triage states, no `docs/agents/`
