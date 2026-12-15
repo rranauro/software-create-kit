@@ -8,6 +8,20 @@ here, each with why. Each prompt states its own stops, and records one as
 `build:stop-ticket` says; this page indexes them, with the reason a person is
 needed.
 
+A run that ends before its PR without deciding to — cut off mid-step — is not
+a stop. A reader of the issue after a run, such as a wrapper that runs many
+tickets, tells the two apart by marker, needing nothing from the run's
+transcript: `<!-- kit-stop -->` means the kit stopped the ticket and a person
+decides; `<!-- kit-run -->`, the checkpoint `build:start-ticket` keeps while it
+runs, still on the issue once the run has ended means it was cut off at the
+step it names, and a re-run resumes the committed work. Each run posts its
+`kit-run` comment fresh, so its `createdAt` is the run's start: a `kit-stop`
+created after it means a stop, and one created before it is an earlier run's.
+A PR from the branch the `kit-run` comment names, created after it
+(`gh pr list --head <branch> --state all --json createdAt`), outranks it: that
+run reached its PR. Where two `kit-run` comments are on the issue, the newer by
+`createdAt` is the run's.
+
 - **A ticket with no testable acceptance criteria, or no out-of-scope** —
   `build:start-ticket`, `build:designer`. A criterion the run wrote
   is one nobody agreed to, and a design with nothing to be wrong against is
