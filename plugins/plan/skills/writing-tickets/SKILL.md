@@ -23,6 +23,32 @@ implementer with an authority they never earned — whoever plans the
 implementation is usually told not to relitigate the plan's reasoning. Say what must be true, not what to build it
 out of.
 
+## Title the defect, and tell the problem cost first
+
+**A title names the subject and the property it violates today.** A title
+written as the end state — "every page shows its title" — describes the fix:
+the reader has to invert it to find the problem, and in a list of open issues
+it reads as already done. "Some pages render without their title" is true
+before the fix and false after it, and that is the check: a title that would
+still be true once the fix lands is the wrong title.
+
+**The problem is told in one order.** First who is affected and what it costs
+them. Then, where the code has been read, one sentence on what the defect or
+gap structurally is — where a concept is held in several places, how many hold
+it and which of them agree; where it has not, the observed symptom stands in
+that place and the structure is left to the design. Then the evidence: the
+file, class or output that shows it. The cost says why the ticket matters; the
+structural sentence says what kind of fix it wants, which the cost alone never
+does.
+
+**A cause nobody confirmed is not stated as one.** A cause named without the
+code open reaches the planner as a premise, and a wrong one carries into the
+criteria, which then ask for work the real defect does not need. Write what is
+observed and what the user experiences, and leave the cause to surface when the
+work is designed, where being wrong costs a conversation rather than a release.
+A suspicion worth passing on is labelled as one, in the problem, never in a
+criterion.
+
 ## State outcomes in domain vocabulary, not wire vocabulary
 
 An acceptance criterion naming an HTML attribute, a JSON key, or a column header
@@ -243,11 +269,11 @@ The leanness rules above apply either way: whatever the template's headings, do
 not fill them with file lists or substrate choices.
 
 ```
-Title: [concise, actionable title]
+Title: [the subject and the property it violates]
 Labels: [relevant labels]
 ---
 ## Problem / Motivation
-[Why this change is needed — a few sentences]
+[Cost to whom; structure; evidence]
 
 ## Proposed Approach
 [The agreed direction at the level of intent and key decisions. NOT a file-by-file plan.]
