@@ -228,7 +228,15 @@ items and column questions last.
 ## Output
 
 Always end with this report as your final text message. A tool-only last turn
-reaches the lead as an empty report. If the pass failed, say that and why.
+reaches the lead as an empty report. Run every command in the foreground and
+let it finish, giving a long one, such as a project gate, Bash's longest
+timeout. Never start one in the background, and never end a turn while one is
+still running: a turn that ends with your own work still running reaches the
+lead as your finished report, before you have written it. A command that
+outlasts the timeout is a result: report it as timed out where you report that
+command, never left running. A command Bash moved to the background itself is
+stopped, by its task id, before it is reported as timed out. If the pass
+failed, say that and why.
 
 ### Judged
 The base, head and merge base SHAs.
