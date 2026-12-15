@@ -1,7 +1,9 @@
 # Editing the kit
 
-This page covers when an edit to the kit takes effect in an open session, and
-the rules for a prompt file's `description` and its model pins.
+This page covers when an edit to the kit takes effect in an open session, the
+rules for a prompt file's `description` and its model pins, and why an agent
+the build plugin's ticket lead launches never ends a turn with its own work
+still running.
 
 Half of what this plugin ships is read once, when the session starts. The other
 half is read every time it runs. Editing across that line is the difference
@@ -104,6 +106,25 @@ handoff or scheduled pass should ever start it: only a person typing it.
 Blocking a scheduled task is the point there, not a cost — and with the model
 unable to invoke it, its `description` can describe the skill without letting
 the model reach for it.
+
+## A build agent waits on its own work before its turn ends
+
+Every agent the build plugin's ticket lead launches — `designer`,
+`implementer`, `shape-reviewer` and `verifier` — runs its commands in the
+foreground and lets them finish, a long gate on Bash's longest timeout; it never
+ends a turn with one still running in the background. The Agent tool reports a
+child that is waiting on its own background work as finished, and hands its
+lead whatever interim text it has as the result. A lead with a person behind it
+only reads a wrong report. A lead that is itself a subagent, as under an epic
+run, then has no live work left, and Claude Code forces it to hand back at once:
+the child's real report arrives after its caller has ended, and the run stops at
+that step with its work built but never opened as a PR.
+
+So a command that outlasts the timeout is reported as timed out, a result like
+any other, and never left running; one Bash moved to the background itself is
+stopped by its task id first. Each of those four agents' Output paragraphs
+carries the rule, in the same words, so a new agent the ticket lead launches
+copies it with the rest of that paragraph.
 
 ## Only work that starts its own turn names a model
 
