@@ -78,8 +78,12 @@ lives:
   itself. The slices merge before anyone looks and a bad result is found
   afterward. That is the trade, taken deliberately: the finding arrives late,
   and in exchange it arrives at all, on a ticket that, once the walk's findings
-  are pasted in, is run with `build:walk-ticket` as a catch-all. So no slice of
-  such a set is held for a look either — not by a person's hold on the slice:
+  are pasted in, is run with `build:walk-ticket` as a catch-all. A set with any
+  `user-experience` slice always gets one, unasked: that slice's own acceptance
+  is a look, the slices merge unattended, and without the ticket nobody ever
+  takes it. Any other set gets one only where its composed behaviour needs a
+  person's look, and by default none. So no slice of a set with a walkthrough
+  ticket is held for a look either — not by a person's hold on the slice:
   the walkthrough ticket is blocked on every slice, and a slice held for the
   look only that ticket takes would never merge. A hold for doubt is not a
   look, and still applies.

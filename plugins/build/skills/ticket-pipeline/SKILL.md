@@ -57,13 +57,20 @@ way to buy the look is to hold every slice for one verification at the end.
 So cut it with the slices, before the breakdown is shown, as the last ticket in
 the set.
 
-**Ask once per set: does the composed behaviour have acceptance only a person
-looking at it can assert?** Where every slice and their composition are
+**A set with any `user-experience` slice always gets one; do not ask.** That
+slice's own acceptance is a look, and an unattended build cannot give one.
+Filing holds no slice, so every slice merges with no person present; without a
+walkthrough ticket, nothing is left to take the look. A slice with no kind
+counts as `user-experience` here, as the glossary reads it.
+
+**Every other set, ask once: does the composed behaviour have acceptance only a
+person looking at it can assert?** Where every slice and their composition are
 machine-assertable, there is no walkthrough ticket. That is the common case and
 the default — do not cut one per set as a ritual, because an issue nobody needed
 is an issue somebody has to close.
 
-Where the answer is yes, draft it as a member of the set:
+Where the set has a `user-experience` slice or the answer is yes, draft it as a
+member of the set:
 
 - **Blocked by every slice**, named in its prose "Blocked by" section, in
   the line *Naming its slices* below gives it, and as native links
@@ -153,7 +160,10 @@ build.
 
 Apply each ticket's kind label as it is published — the kind the person
 approved with the draft or the breakdown. The walkthrough ticket carries its
-own labels, above. A blocker no merge will close — a credential, a vendor
+own labels, above. Put `kit-hold` on no slice: a hold is a person's
+to set, not filing's (*Kind*), and a slice held for the look its set's
+walkthrough ticket takes would never merge, since that ticket is blocked on it.
+A blocker no merge will close — a credential, a vendor
 account, a change in another repo, a decision still open — is written in the
 prose "Blocked by" section, with `kit-blocked` on the issue and no link;
 building a ticket by its number stops on a `kit-blocked` one and quotes the reason.
