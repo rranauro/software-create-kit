@@ -2,8 +2,9 @@
 
 The readers of what a project says about how the kit runs there: which files
 hold its rules and which one wins, its test, lint and security gates, where its
-working files go, which design skills it configures, and where a ticket's plan,
-walkthrough and assumptions record are stored. Every other phase of the kit
+working files go, which design skills it configures, where a ticket's plan,
+walkthrough and assumptions record are stored, and the one form of an epic the
+kit files over a set of tickets. Every other phase of the kit
 leans on it, so a project states each of these once.
 
 ## Install

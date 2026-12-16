@@ -268,10 +268,10 @@ as filed rather than opened again.
 
 #### The epic
 
-One issue per run, labelled `epic` and nothing else. It names the area and the
-date, and lists its children as bare `#123` references — the tracker renders
-each one's open/closed state, so that list stays accurate on its own. A
-checkbox beside them would be a second state, and nothing in the kit ticks one.
+One issue per run, in the form every epic the kit files takes — load, through
+the Skill tool, the skill that owns an epic's form. The idea it states names the area and
+the date, and its children are listed in rank order, strongest first. It is the
+set's one epic: whatever else this run loads files no second.
 
 **Its body carries a `**Scan scope:**` line**, giving the direction as the user
 named it, or `unscoped` when §1 inferred the area.

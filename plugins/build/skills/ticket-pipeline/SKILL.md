@@ -1,6 +1,6 @@
 ---
 name: ticket-pipeline
-description: The kit's additions to a ticket or a set of tickets filed in a repository the kit works in — its GitHub tracker, the kind field and its label, the walkthrough ticket and the design offer — so the kit can build each one by its number. Use alongside the skill that drafts the ticket or cuts the set, from before the draft or the breakdown is shown for approval until the last ticket is filed. Never use it on its own to draft a ticket or break work into tickets.
+description: The kit's additions to a ticket or a set of tickets filed in a repository the kit works in — its GitHub tracker, the kind field and its label, the walkthrough ticket, the set's epic and the design offer — so the kit can build each one by its number. Use alongside the skill that drafts the ticket or cuts the set, from before the draft or the breakdown is shown for approval until the last ticket, and a set's epic, is filed. Never use it on its own to draft a ticket or break work into tickets.
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
@@ -10,7 +10,7 @@ One skill drafts a ticket and another cuts a set into tickets; both are
 portable and know nothing of the kit. This skill is what the kit adds
 on top, in a repository the kit works in: where the tickets go, and the fields
 its commands read. It drafts nothing itself. Run it beside whichever of the two
-is doing the work, and follow it through to the last ticket filed.
+is doing the work, and follow it through until the last ticket, and a set's epic, is filed.
 
 Every label below is a canonical name; read it in the project's spelling — load, through the Skill tool, the skill that
 finds what a project's rules say.
@@ -129,6 +129,25 @@ The script prints a `refused:` line for each link GitHub would not add, naming
 both issues, and exits non-zero. Tell the person each one, with both numbers,
 before the set is called filed: an unreported refusal leaves a ticket that
 looks unblocked to anything reading its links.
+
+## The set's epic
+
+Every set gets one epic, filed over its children, so the set can be found as
+one piece of work and read back from one issue. Name it in the breakdown shown
+for approval — its title, and the idea the set was cut from that it states — so
+the person settles it with the rest. Where whatever cut the set files an epic
+of its own, that one is the set's epic; file no second. Where the set is cut
+from an issue already labelled `epic`, file no second either and leave that
+issue untouched: the breakdown says so in place of a new epic, and once the set
+is filed, tell the person, with the filed numbers, that its children are not
+listed on that issue in the kit's form.
+
+File it last: after every ticket of the set is created, the walkthrough
+ticket's line above is added and the set's blockers are linked. Load, through the Skill tool, the skill that owns
+an epic's form, and give it the children in dependency order — a blocker before
+what it blocks — with the walkthrough ticket last where the set has one. The
+epic carries no kind and is not part of the design offer: it has nothing to
+build.
 
 ## Labels at publish
 

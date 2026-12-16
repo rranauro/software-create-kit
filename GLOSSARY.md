@@ -56,7 +56,9 @@ _Avoid_: reading it as "ready", "vetted", or "approved"
 **epic**:
 The parent the slices were cut from. A container with no implementation of its
 own. A claim about the ticket's kind, fixed when it is filed — by a person, or
-by a `hygiene:improve-codebase-architecture` run over the children it cut.
+by the kit over every set it cuts, a `hygiene:improve-codebase-architecture`
+run's included. Every epic the kit files takes the one form `core:epic` owns,
+so its children are found the same way whatever cut the set.
 _Avoid_: parent, umbrella, tracking issue
 
 **kit-blocked**:
