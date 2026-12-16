@@ -71,7 +71,7 @@ _Avoid_: blocked, on hold
 A parsed marker in a walkthrough ticket's body naming every slice of its set.
 How a slice's PR finds the walkthrough ticket that takes its look;
 `build:ticket-pipeline` *Naming its slices* owns the format. No other ticket
-carries it.
+carries it; a set's issue-to-issue blockers are native links instead.
 
 **walkthrough**:
 Someone exercising the finished thing in the running app and reporting what is

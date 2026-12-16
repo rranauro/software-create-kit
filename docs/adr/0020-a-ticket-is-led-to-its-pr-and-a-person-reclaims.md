@@ -2,7 +2,13 @@
 
 Partly superseded by [ADR 0025](0025-answering-review-comments-leaves-the-kit.md):
 the kit no longer ships `/build:review-copilot`; a person answers a PR's review
-comments and decides its merge.
+comments and decides its merge. Partly superseded by
+[ADR 0032](0032-a-ticket-is-never-built-over-its-blocker.md): `build:start-ticket`
+reads a ticket's native blocker links and stops on one not closed as completed.
+
+Partly superseded by [ADR 0032](0032-a-set-links-its-blockers-natively.md):
+a set's tickets now carry their blockers as native GitHub links too, beside the
+prose.
 
 `build:start-ticket` takes one ticket, named by its number, to an open pull
 request: it makes the worktree, has the `designer` settle a plan where the issue

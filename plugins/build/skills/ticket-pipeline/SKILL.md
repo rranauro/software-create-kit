@@ -65,8 +65,9 @@ is an issue somebody has to close.
 
 Where the answer is yes, draft it as a member of the set:
 
-- **Blocked by every slice**, named in its prose "Blocked by" section and in
-  the line *Naming its slices* below gives it.
+- **Blocked by every slice**, named in its prose "Blocked by" section, in
+  the line *Naming its slices* below gives it, and as native links
+  (*Linking its blockers*).
 - **For a person, and carrying the kind whose acceptance is a look** —
   `ready-for-human` and `user-experience` in the canonical vocabulary. The two
   labels together are how `walkthrough-ticket.sh` tells this ticket from a
@@ -106,6 +107,29 @@ time. A ticket cannot cite a number that does not exist yet, so create every
 issue first, collect the numbers, then edit the walkthrough ticket to add the
 line. No other ticket carries it.
 
+## Linking its blockers
+
+The prose "Blocked by" section is for people; nothing reads it reliably, for
+the reason the marker gives. So each issue it names is also a native GitHub
+"blocked by" link on the ticket. Like the marker, a link needs both numbers,
+so once every issue of the set is filed and the numbers are known, run, for
+each ticket whose prose "Blocked by" names issues of the tracker:
+
+```
+${CLAUDE_PLUGIN_ROOT}/agent-scripts/blocking-links.sh <n> <blocker>...
+```
+
+The walkthrough ticket is one of them, its blockers every slice. Name exactly
+the issues its prose names, so the links and the prose say the same thing. A
+blocker no merge closes — `kit-blocked`, under *Labels at publish* — is not an
+issue and gets no link. Make no native link or sub-issue while filing: the
+script makes every link, once the numbers are known, and never takes one away.
+
+The script prints a `refused:` line for each link GitHub would not add, naming
+both issues, and exits non-zero. Tell the person each one, with both numbers,
+before the set is called filed: an unreported refusal leaves a ticket that
+looks unblocked to anything reading its links.
+
 ## The set's epic
 
 Every set gets one epic, filed over its children, so the set can be found as
@@ -118,8 +142,8 @@ issue untouched: the breakdown says so in place of a new epic, and once the set
 is filed, tell the person, with the filed numbers, that its children are not
 listed on that issue in the kit's form.
 
-File it last: after every ticket of the set is created and the walkthrough
-ticket's line above is added. Load, through the Skill tool, the skill that owns
+File it last: after every ticket of the set is created, the walkthrough
+ticket's line above is added and the set's blockers are linked. Load, through the Skill tool, the skill that owns
 an epic's form, and give it the children in dependency order — a blocker before
 what it blocks — with the walkthrough ticket last where the set has one. The
 epic carries no kind and is not part of the design offer: it has nothing to
@@ -131,8 +155,8 @@ Apply each ticket's kind label as it is published — the kind the person
 approved with the draft or the breakdown. The walkthrough ticket carries its
 own labels, above. A blocker no merge will close — a credential, a vendor
 account, a change in another repo, a decision still open — is written in the
-prose "Blocked by" section, with `kit-blocked` on the issue; building a ticket
-by its number stops on a `kit-blocked` one and quotes the reason.
+prose "Blocked by" section, with `kit-blocked` on the issue and no link;
+building a ticket by its number stops on a `kit-blocked` one and quotes the reason.
 
 ## The design offer, never a requirement
 
