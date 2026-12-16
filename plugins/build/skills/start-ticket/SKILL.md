@@ -28,6 +28,20 @@ tool, the skill that records a stopped ticket — naming which; a criterion you
 wrote is one nobody agreed to. `kit-blocked` on it: stop the same way, quoting its reason; a person
 present can tell you to go on.
 
+Two more stops a person present does not lift, since an agent cannot build
+either ticket yet. Both `ready-for-human` and `user-experience` on it, in the
+project's spelling: a walkthrough ticket, a person's to walk — stop the same
+way, pointing them to `/build:walk-ticket <n>`. Then its native blockers:
+
+```
+${CLAUDE_PLUGIN_ROOT}/agent-scripts/ticket-blockers.sh <n>
+```
+
+Each line it prints is a blocker not closed as completed: stop the same way,
+naming each; the blocker closing as completed, or its link removed, clears the
+stop. Nothing printed is clear. A failed lookup stops the same way, saying so;
+a re-run whose lookup succeeds clears it.
+
 Once these checks pass, write the checkpoint, pending the worktree.
 
 ## The checkpoint
