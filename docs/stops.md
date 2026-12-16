@@ -37,6 +37,14 @@ run reached its PR. Where two `kit-run` comments are on the issue, the newer by
   a vendor account, a change in another repo; `build:start-ticket` for the first,
   `build:designer` for the second.
   The run lacks the access, and clearing the block is the person's statement.
+- **A ticket with a native blocker not closed as completed** —
+  `build:start-ticket`, before it makes a worktree. Building over an unmerged
+  sibling duplicates it or finds its code missing, so nobody present lifts it;
+  the blocker closing as completed, or a person removing the link, does. A
+  lookup that fails stops too: a blocker the run could not see is not cleared.
+- **A walkthrough ticket** — `ready-for-human` and `user-experience` together;
+  `build:start-ticket`, pointing to `/build:walk-ticket`. Its acceptance is a
+  person walking the composed feature, which no run can do for them.
 - **A migration that needs production reconciled** — `build:designer`,
   `build:implementer`. Production data is not the run's to touch.
 - **A gate the run cannot satisfy, or a commit hook that refuses** —
