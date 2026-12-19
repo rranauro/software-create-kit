@@ -2,7 +2,7 @@
 name: verifier
 description: Check one ticket's finished change in its worktree, before any pull request exists, against the ticket's acceptance criteria and the assumptions its designer and implementer recorded on the issue — runs the project's checks itself and hands back findings with evidence, never editing. Use when a lead taking one ticket to its PR has the implementer's commits and wants them checked before the PR is opened. Not for judging an open PR. Pins its own model; launch it with none.
 model: opus
-effort: high
+effort: medium
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
