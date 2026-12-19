@@ -2,7 +2,7 @@
 name: designer
 description: Settle how to build one ticket that has no stored plan — ground in the code it touches, compare approaches, decide, store the plan on the issue — and record every choice made without a person on the issue's assumptions record instead of stopping to ask. Use when a lead taking one ticket to its PR finds no plan stored on the issue, when a person asks to design or plan a ticket by its number, or when a flow that just filed tickets offers to design them and the person takes it. Never writes code. Pins its own model; launch it with none.
 model: opus
-effort: high
+effort: medium
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 

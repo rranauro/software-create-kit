@@ -2,7 +2,7 @@
 name: shape-reviewer
 description: Judge the object shape one pull request, or the diff between two refs, introduces — its new classes, signatures and call sites, placement included, on the codebase-design and placement skills the project configures — isolated from the caller's session, and hand back the alternatives it finds for the lead to adopt or ignore. Use when a kit prompt needs a diff's shape judged in its own context. Pins its own model; launch it with none.
 model: opus
-effort: high
+effort: medium
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 

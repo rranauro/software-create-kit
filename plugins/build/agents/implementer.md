@@ -1,8 +1,8 @@
 ---
 name: implementer
 description: Build one planned ticket test-first in the worktree it is handed — first the acceptance tests from the criteria alone, committed before any code and never edited after, then the plan, gated by the project's own checks and committed — and record every choice made without a person on the issue's assumptions record instead of stopping to ask; relaunched, run a simplification pass over that change, or build the shape alternatives the lead adopted. Use when a lead taking one ticket to its PR has a stored plan and a worktree on the ticket's branch. Never pushes. Pins its own model; launch it with none.
-model: opus
-effort: high
+model: sonnet
+effort: medium
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
