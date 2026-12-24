@@ -124,6 +124,19 @@ An acceptance criterion asking that existing behaviour still holds. A test
 proving it is green before the change and still green after.
 _Avoid_: regression criterion
 
+**Frozen test**:
+An acceptance test `build:implementer` writes from the criteria alone and
+commits before any code, one file per criterion, that nothing may change while
+the ticket is built and verified. It stays frozen until its fold.
+_Avoid_: locked test, golden test
+
+**Fold**:
+Moving a ticket's frozen tests, their assertions' meaning unchanged, into the
+test files organized by behavior, before the PR opens. `build:implementer` makes
+it, `build:verifier` compares it with the frozen tests, and one that fails is
+undone.
+_Avoid_: merge, consolidate, refactor
+
 ### Asking a human
 
 **Entry point**:
