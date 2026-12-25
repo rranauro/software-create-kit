@@ -1,6 +1,6 @@
 ---
 name: start-ticket
-description: Take one GitHub issue, named by number, to an open pull request with nobody answering anything — a worktree Claude Code makes and wires, a plan from the designer where the issue has none, the implementer, a simplification pass and a shape review, the verifier, then the PR — recording every assumption on the issue. Use when someone asks to build, implement, start or work on a ticket or issue by its number ("let's build ticket 41"), unless the project's own instructions route ticket work elsewhere — not when they ask to talk a ticket over or question it before starting it.
+description: Take one GitHub issue, named by number, to an open pull request with nobody answering anything — a worktree Claude Code makes and wires, a plan from the designer where the issue has none, the implementer, a simplification pass and a shape review, the verifier, a checked fold of the acceptance tests into the suite, then the PR — recording every assumption on the issue. Use when someone asks to build, implement, start or work on a ticket or issue by its number ("let's build ticket 41"), unless the project's own instructions route ticket work elsewhere — not when they ask to talk a ticket over or question it before starting it.
 license: MIT — Copyright (c) 2026 Ron Ranauro, https://github.com/rranauro/software-create-kit
 ---
 
@@ -66,11 +66,16 @@ reached its PR (`gh pr list --head <branch> --state all --json createdAt`).
 
 Write it once step 1's checks pass, then rewrite it in place before each step
 that waits: the worktree, the designer where it runs, the implementer, the
-simplification pass and shape review, the verifier each round, and the PR.
+simplification pass and shape review, the verifier each round, the fold, the
+fold's check, undoing a fold, and the PR.
 Find it by its marker in `gh issue view <n> --json comments`; its id is the
 number after `#issuecomment-` in its `url`. The first write posts a fresh one,
 then deletes any earlier run's `kit-run` comment — the new record before the
-old one goes — so its `createdAt` marks this run's start; within the run, rewrite only that one, in place:
+old one goes — so its `createdAt` marks this run's start; within the run,
+rewrite only that one, in place. Where the old one was pending the fold, its
+check or an undo, every `Pending` line this run writes adds "and undoing an
+earlier run's fold" until step 4 has undone it: the old comment is gone by
+then, and a run cut off before the undo must leave the next one that fact.
 
 ```
 gh api --method PATCH repos/{owner}/{repo}/issues/comments/<id> -F body=@- <<'EOF'
@@ -88,7 +93,8 @@ It goes once the run has its outcome. With the PR open, delete it
 is the record now. On a stop, whether yours or one an agent you launched
 recorded, delete it only once a `<!-- kit-stop -->` comment written after it
 is on the issue — the record, then removing its stand-in; an older one is an
-earlier run's. A stop that went unrecorded leaves it
+earlier run's. A checkpoint that says a fold is to be undone stays through a
+stop, so the next run still undoes and records it. A stop that went unrecorded leaves it
 in place. A stop after the PR exists goes on the PR and changes nothing here.
 
 ## 2 · The worktree
@@ -114,6 +120,11 @@ issue number and `<worktree>`. One that stores no plan ends the run: stop the
 ticket the same way, with its reason.
 
 ## 4 · Build and review
+
+On a resumed branch, first undo what an earlier run left of a fold, as *Undoing
+a fold* says, so the build runs against frozen tests again: where its step 2
+finds a standing fold commit, or this run's checkpoint still says a fold is to
+be undone, whatever the tree holds.
 
 Rewrite the checkpoint before each launch in this step, naming what it waits
 on. Launch `implementer` with the issue number, `<worktree>` and `origin/<base>` as
@@ -142,15 +153,63 @@ Should-fix findings go back to `implementer`, then to `verifier` — two rounds
 at most. No shape alternative goes to the PR. The agents pin their own model:
 launch them with none.
 
+After the last verifier round, whatever findings are left, fold the acceptance
+tests, frozen until now, into the suite. Take the SHA before the fold —
+`git -C <worktree> rev-parse HEAD` — and relaunch `implementer` with the same
+three to fold them. Folded: relaunch `verifier` with the same three and that SHA
+to check the fold. It holds: go on. Not folded, or the check fails: undo it as
+below, with no second try, and go on. Nothing to fold, every criterion having
+been dropped: go on, with nothing to undo or tell the PR.
+
+### Undoing a fold
+
+First rewrite the checkpoint, pending undoing a fold; it stands until step 3 is
+done, so a run cut off part-way leaves the undo to the next. Then, from
+`<worktree>`:
+
+1. **Uncommitted paths the fold left.** `git reset -q`, since stash refuses a
+   path whose deletion is staged. Then list them with
+   `git status --porcelain --untracked-files=all`, leaving out the symlinks the
+   worktree was wired with, and anything the implementer refused to fold over;
+   with any left, `git stash push -u -m 'Undone test fold for #<n>' -- <paths>`.
+   Always name the paths, or the stash takes the symlinks too. Stashed, not
+   discarded: on a resumed branch they may be someone's.
+2. **What the fold committed.**
+   - **This run's fold:** where HEAD is no longer the SHA before the fold,
+     `git revert --no-edit <pre-fold sha>..HEAD`, however many commits that is.
+     Then `git diff <pre-fold sha> HEAD` must be empty.
+   - **An earlier run's**, whose SHA is lost: the frozen files are those of the
+     `Acceptance tests for #<n>` commit. With no such commit, or with
+     `git diff <tests-sha> HEAD -- <frozen files>` empty, no fold is standing:
+     revert nothing. Otherwise find it:
+     `git log -1 --format='%H %s' --grep='Fold acceptance tests for #<n>' origin/<base>..HEAD`.
+     A subject that is exactly the fold's is a standing fold:
+     `git revert --no-edit <sha>`, and that diff must then be empty. Any other
+     subject, or nothing, is no standing fold: revert nothing and go on, since a
+     changed frozen file is the verifier's to report.
+
+   A revert that does not finish, or a check that fails: `git revert --abort`
+   where one is in progress, and stop the ticket the same way. What clears an
+   earlier run's is the frozen files back on the branch as the tests commit has
+   them, and the folded copies gone; the stop says so.
+3. **The record.** Always append one item to the assumptions record, as
+   `start-ticket`: the fold was undone and why, with the stash if there is one,
+   and the fold's own items above no longer hold.
+
 ## 5 · The PR
 
 Rewrite the checkpoint, then, from `<worktree>`, load, through the Skill tool, the skill that pushes an
 implemented branch and opens its pull request, its body wired to the issue;
-that body links the issue's assumptions record. That skill keeps working after
+that body links the issue's assumptions record. Where this run's fold was
+undone or not made, the body it opens with also says that the acceptance tests
+are still one file per criterion, and why. That skill keeps working after
 the PR exists, so delete the checkpoint the moment the PR is open, before
-anything after it. Where a verifier
-finding is left, add a line naming it: `gh pr view <pr> --json body`, the body
-plus that line to a file in the project's tmp directory — load, through the
-Skill tool, the skill that resolves the kit's working files — then
+anything after it. Two things change the body of a PR that is already open: a
+verifier finding that is left adds a line naming it, and on a branch whose PR
+was open before this run, the one-file-per-criterion line is added where this
+run's fold was undone or not made, and removed where it held. Either way:
+`gh pr view <pr> --json body`, the changed body to a file in the project's tmp
+directory — load, through the Skill tool, the skill that resolves the kit's
+working files — then
 `gh pr edit <pr> --body-file <file>`. Report the PR's URL, and stop. A server
 boots only where a step needs one, such as the PR body's screenshot capture.

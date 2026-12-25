@@ -50,6 +50,13 @@ run reached its PR. Where two `kit-run` comments are on the issue, the newer by
 - **A gate the run cannot satisfy, or a commit hook that refuses** —
   `build:implementer`. Routing around a gate (`--no-verify`) is never the run's
   call; the person decides what the gate is for.
+- **A folded acceptance test edited since its fold** — `build:start-ticket`, on a
+  re-run of a ticket whose earlier run had folded its tests. The re-run undoes
+  the fold to build against the frozen tests, and cannot where a later edit
+  conflicts with that or the frozen files do not come back as they were. Which
+  version of the test stands is a person's choice. It is cleared by the frozen
+  files being back on the branch as the acceptance-tests commit has them, with
+  the folded copies gone.
 - **Committing to `main` or `master`** — `/build:new-pull-request`, which names
   the branch. Nothing commits to the base directly; the work belongs on a
   branch a person can review.

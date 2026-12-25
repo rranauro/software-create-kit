@@ -67,6 +67,15 @@ lives:
   implementer's work before the PR exists, and that its run ends once the PR is
   open. The ordering is the content — it's what stops you skipping the
   uncomfortable step because the code looks fine.
+- **Acceptance tests are frozen, then folded.** A test the build may edit bends
+  to fit the code, so the acceptance tests are written from the criteria alone,
+  one file per criterion, and no one touches them until the verifier is done.
+  But a criterion says what one change must achieve, and a suite says what is
+  true now: merged as they are, those files pile up by ticket, and nobody can
+  read how one behavior works. So before the PR opens the implementer folds them
+  into the files organized by behavior. The verifier, which did not do the
+  fold, compares it with the frozen tests, because a moved test can lose its
+  meaning and still pass. A fold that fails is undone, and the PR says so.
 - **Detection, not prevention, for how a feature turns out.** A ticket's
   acceptance criteria are asserted on that ticket. Nothing asserts how the
   slices *compose* — whether the finished feature reads well — because that is
